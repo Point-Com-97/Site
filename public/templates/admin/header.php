@@ -14,13 +14,13 @@ $csrf_logout = generer_csrf_token();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="/assets/image/ico.png">
+    <link rel="icon" type="image/x-icon" href="/assets/image/ico.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="stylesheet" href="/assets/vendor/quill/quill.snow.css" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/main.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/assets/vendor/quill/quill.snow.css">
 </head>
 
 <body>
@@ -32,7 +32,7 @@ $csrf_logout = generer_csrf_token();
             </button>
             <div class="collapse navbar-collapse" id="navbarToggler">
                 <a class="navbar-brand" href="/admin/dashboard.php">
-                    <img src="/assets/image/logo.png" alt="Logo" class="logo">
+                    <img src="/assets/image/logo.webp" alt="Logo" class="logo">
                 </a>
                 <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
                     <li class="nav-item">

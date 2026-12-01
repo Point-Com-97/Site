@@ -18,7 +18,7 @@ function render_media(array $media)
         return <<< HTML
             <div class="col" data-id="{$mediaId}">
                 <div class="card">
-                    <img src="/assets/image/pdf.png" class="card-img-top" alt="{$titre}">
+                    <img src="/assets/image/pdf.webp" class="card-img-top" alt="{$titre}">
                     <div class="card-body">
                         <h5 class="card-title">{$titre}</h5>
                         <p class="card-text">Date de création : {$date}</p>

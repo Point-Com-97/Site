@@ -14,7 +14,7 @@ $description = e($current_page['meta_description'] ?? '') ?: e($intro_rubrique) 
 $titre_page = e($current_page['titre'] ?? 'Accueil');
 $chemin_url = strtok($_SERVER['REQUEST_URI'], '?');
 $url_courante = SITE_URL . $chemin_url;
-$og_image = SITE_URL . '/assets/image/logo.png';
+$og_image = SITE_URL . '/assets/image/logo.jpg';
 
 if (!empty($all_blocs)) {
     foreach ($all_blocs as $b) {
@@ -49,8 +49,8 @@ function menu_href(array $m): string
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="/assets/image/ico.png">
-    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="icon" type="image/webp" href="/assets/image/ico.webp">
+    <link rel="stylesheet" href="/assets/css/main.css?v=<?= time() ?>">
 
     <title><?= $titre_page ?> - Point Com</title>
     <meta name="description" content="<?= $description ?>">
@@ -67,7 +67,7 @@ function menu_href(array $m): string
 <body>
     <nav class="navbar sticky-top navbar-expand-lg bg-primary navbar-animate" id="navbar">
         <div class="container-fluid">
-            <a class="navbar-brand" href="/"><img src="/assets/image/logo.png" alt="Point Com - accueil" class="logo"></a>
+            <a class="navbar-brand" href="/"><img src="/assets/image/logo.webp" alt="Point Com - accueil" class="logo"></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
                 aria-controls="navMain" aria-expanded="false" aria-label="Ouvrir le menu">
                 <span class="navbar-toggler-icon"></span>

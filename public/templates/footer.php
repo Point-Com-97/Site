@@ -60,7 +60,7 @@ $flash = get_flash();
                     <p class="footer-title fs-5"><i class="bi bi-patch-check-fill"></i>Centre de formation agréé</p>
                     <a class="footer-text"
                         href="https://certifopac.fr/qualiopi/certification/verification/?siren=440640456"
-                        target="_blank" rel="noopener noreferrer"><img src="/assets/image/QV2.png" class="img-fluid" alt="Certification Qualiopi"></a>
+                        target="_blank" rel="noopener noreferrer"><img src="/assets/image/QV2.webp" class="img-fluid" alt="Certification Qualiopi"></a>
                 </div>
             </div>
 

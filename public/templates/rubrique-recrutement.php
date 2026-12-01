@@ -78,7 +78,7 @@ usort($pages_liees, fn($a, $b) => ($a['ordre'] ?? 0) <=> ($b['ordre'] ?? 0));
                 <div class="col-12 col-md-6 col-lg-4 reveal reveal--fade-up">
                     <a class="card news-card h-100 text-decoration-none" href="<?= e('/' . $p['slug']) ?>">
                         <div class="news-card-image">
-                            <img src="/assets/image/rubriques/recrutement.svg" alt="" loading="lazy">
+                            <img src="/assets/image/rubriques/recrutement.webp" alt="" loading="lazy">
                             <span class="news-category"><i class="bi bi-briefcase"></i> Offre</span>
                         </div>
                         <div class="card-body d-flex flex-column">

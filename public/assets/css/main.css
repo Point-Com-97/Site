@@ -11879,7 +11879,7 @@ html {
 
 body {
   background-color: #fff;
-  background-image: linear-gradient(135deg, transparent 0%, #fff 25%, #fff 75%, transparent 100%), url("/assets/image/rubriques/BG1.svg");
+  background-image: linear-gradient(135deg, transparent 0%, #fff 25%, #fff 75%, transparent 100%), url("/assets/image/rubriques/BG1.webp");
   color: #343a40;
   font-family: "Crimson Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 1rem;
@@ -15879,7 +15879,7 @@ svg {
   }
 }
 .hero {
-  background: url("/assets/image/rubriques/home.svg") center/cover;
+  background: url("/assets/image/rubriques/home.webp") center/cover;
   min-height: 80vh;
   display: flex;
   align-items: center;

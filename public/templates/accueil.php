@@ -5,7 +5,7 @@
 <section class="hero text-center text-white">
     <div class="container py-5 hero-content">
         <div class="fxwrap">
-            <img src="/assets/image/logo-v2.png" alt="Point Com - Association" class="page-logo fx">
+            <img src="/assets/image/logo-v2.webp" alt="Point Com - Association" class="page-logo fx">
         </div>
         <div class="main">
             <h1>La formation tout au long de la vie</h1>
@@ -74,7 +74,7 @@ function current_year(): int
 <section class="video-section">
     <div class="container">
         <div class="video-wrapper reveal">
-            <video controls preload="metadata" poster="/assets/image/rubriques/home.svg">
+            <video controls preload="metadata" poster="/assets/image/rubriques/home.webp">
                 <source src="/assets/video/PC.mp4" type="video/mp4">
                 Votre navigateur ne supporte pas la lecture de vidéos HTML5.
             </video>
