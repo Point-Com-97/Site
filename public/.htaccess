@@ -108,3 +108,9 @@ RewriteRule ^(.*)$ https://www.cfa-pcom.fr/$1 [R=301,L]
     ExpiresByType video/webm "access plus 1 year"
 
 </ifModule>
+
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType font/woff .woff
+    AddType font/ttf .ttf
+</IfModule>

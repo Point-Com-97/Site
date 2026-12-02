@@ -50,7 +50,7 @@ function menu_href(array $m): string
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/webp" href="/assets/image/ico.webp">
-    <link rel="stylesheet" href="/assets/css/main.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1.26">
 
     <title><?= $titre_page ?> - Point Com</title>
     <meta name="description" content="<?= $description ?>">
