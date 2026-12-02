@@ -81,8 +81,8 @@ RewriteRule ^(.*)$ https://www.cfa-pcom.fr/$1 [R=301,L]
 
 <ifModule mod_deflate.c>
     # Compression des types de fichiers textuels
-    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json 
-    application/xml application/xhtml+xml application/rss+xml application/atom+xml image/svg+xml 
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript \
+    application/json application/xml application/xhtml+xml application/rss+xml application/atom+xml image/svg+xml
 
     # Compression des polices
     AddOutputFilterByType DEFLATE font/ttf font/otf font/eot
