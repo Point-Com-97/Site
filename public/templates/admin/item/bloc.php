@@ -3,8 +3,6 @@
  * Rendu d'un bloc dans l'interface d'administration.
  */
 
-require_once __DIR__ . '/../../../src/php/helpers.php';
-
 function render_bloc(array $item)
 {
     $type = $item['type'];

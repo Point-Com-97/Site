@@ -90,7 +90,7 @@ function current_year(): int
                 <?php foreach (list_partenaires() as $p): ?>
                     <?php if (empty($p['url'])) continue; ?>
                     <li>
-                        <a href="<?= e($p['url']) ?>" target="_blank" rel="noopener noreferrer"
+                        <a href="<?= e($p['url']) ?> " aria-hidden="true" target="_blank" rel="noopener noreferrer"
                             <?= $copie ? 'tabindex="-1"' : '' ?>>
                             <img src="<?= e($p['image']) ?>" alt="<?= $copie ? '' : e($p['nom']) ?>"
                                 height="60" loading="lazy">

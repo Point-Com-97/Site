@@ -9,6 +9,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../admin/auth/Admin.php';
 require_once __DIR__ . '/../../src/php/Csrf.php';
 require_once __DIR__ . '/../../src/config/session.php';
+require_once __DIR__ . '/../../src/php/helpers.php';
 
 // Démarrage de la session avec configuration sécurisée
 if (session_status() === PHP_SESSION_NONE) {

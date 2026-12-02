@@ -48,7 +48,7 @@ $flash = get_flash();
                             <?php if (!$p['url']): ?>
                                 <span><?= e($p['nom']) ?></span>
                             <?php else: ?>
-                                <a href="<?= e($p['url']) ?>" target="_blank" rel="noopener noreferrer" aria-hidden="true" aria-label="<?= e($p['nom']) ?>"><?= e($p['nom']) ?></a>
+                                <a href="<?= e($p['url']) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= e($p['nom']) ?>"><?= e($p['nom']) ?></a>
                             <?php endif; ?>
                         <?php endforeach; ?>
                     </div>
