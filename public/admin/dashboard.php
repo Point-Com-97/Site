@@ -70,7 +70,7 @@ try {
             echo <<<HTML
                 <div class='list-group mt-2' id='{$slug}' data-id='{$slug}' data-csrf_token='{$csrf}'>
                     <div class="container text-center" data-id="{$slug}">
-                        <div class="d-flex align-items-center justify-content-between flex-nowrap">
+                        <div class="d-flex align-items-center justify-content-between flex-nowrap rounded">
                             <a class="list-group-item list-group-item-action active disabled flex-grow-1 text-truncate" aria-current="true" >
                              $titre
                             </a>
@@ -93,9 +93,9 @@ try {
     echo <<<HTML
                 <div class='list-group mt-2'id='self_page' data-id='self_page' data-csrf_token='{$csrf}'>
                     <div class="container text-center" data-id="self_page">
-                        <div class="d-flex align-items-center justify-content-between flex-nowrap">
+                        <div class="d-flex align-items-center justify-content-between flex-nowrap rounded">
                             <a class="list-group-item list-group-item-action active disabled flex-grow-1 text-truncate" aria-current="true" >
-                            Page système
+                            PAGES SYSTÈME
                             </a>
                         </div>
             HTML;

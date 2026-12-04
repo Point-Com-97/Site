@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Point d'entrée principal du site (front controller).
  * Toute requête non-fichier est routée ici via .htaccess.
@@ -12,6 +13,13 @@ require_once __DIR__ . '/../src/config/session.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+
+require_once __DIR__ . '/../src/php/Visite.php';
+
+$visite = new Visite();
+$user_session = session_id();
+$session_hash = hash('sha256', $user_session); // Hashage du session pour la sécurité
+$visite->SessionSave($session_hash);
 
 const ACCUEIL = 'centre-de-formation';
 

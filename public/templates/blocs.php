@@ -31,7 +31,7 @@ function render_blocs(array $blocs): void
             case 'texte':
                 // Sanitiser le HTML de l'éditeur Quill (anti-XSS)
                 $contenu = HtmlSanitizer::nettoyer($d['contenu'] ?? '');
-                echo '<div class="bloc reveal ' . $classes . '">' . $contenu . '</div>';
+                echo '<div class="bloc reveal ql-editor ' . $classes . '">' . $contenu . '</div>';
                 break;
 
             case 'image':

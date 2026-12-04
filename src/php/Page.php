@@ -248,6 +248,28 @@ class Page
         }
     }
 
+    public function getLastPage()
+    {
+        try {
+            $stmt = $this->pdo->query("SELECT * FROM pages WHERE visible = 1 AND systeme = 0 ORDER BY id DESC LIMIT 5");
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            return [];
+        }
+    }
+
+
+    public function getRecrutements()
+    {
+        try {
+            $stmt = $this->pdo->query("SELECT * FROM pages WHERE visible = 1 AND menu_slug = 'recrutement' ORDER BY id DESC LIMIT 5");
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            return [];
+        }
+    }
 
     public function toggle_visible(int $id)
 

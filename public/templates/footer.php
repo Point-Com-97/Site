@@ -90,7 +90,7 @@ $flash = get_flash();
     <script src="/js/editor.js"></script>
 <?php endif; ?>
 
-<!-- Tester que la fonction flash existe avant de l'appeler  -->
+
 <?php if ($flash): ?>
     <script>
         document.addEventListener('DOMContentLoaded', function() {

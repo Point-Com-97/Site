@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/blocs.php';
+require_once __DIR__ . '/sidebar.php';
 
 // $cle_menu est défini dans index.php : clé du menu si la page est une page de rubrique (formation, alternance...)
 $conf = $cle_menu ? list_menus()[$cle_menu] : null;
@@ -48,61 +49,73 @@ if ($cle_menu && !$est_contact && file_exists(__DIR__ . '/rubrique-' . $cle_menu
     </div>
 </section>
 
-<div class="container py-4">
-    <?php render_blocs($all_blocs); ?>
+<div class="container">
+    <div class="row">
+        <div class="py-4 col-lg-8">
+            <div class="content-panel">
+                <?php render_blocs($all_blocs); ?>
+            </div>
 
-    <?php if (empty($all_blocs) && !$est_contact && empty($pages_liees)): ?>
-        <div class="row justify-content-center py-5">
-            <div class="col-12 col-md-10 col-lg-8">
-                <!-- NOUVEAU MESSAGE ANIMÉ POUR MENU VIDE -->
-                <div class="empty-menu-message-container">
-                    <div class="empty-menu-message text-center reveal reveal--fade-up">
-                        <!-- Icône animée -->
-                        <div class="empty-menu-icon mb-4">
-                            <div class="icon-wrapper">
-                                <i class="bi <?= e($empty_message_icon) ?>"></i>
+            <?php if (empty($all_blocs) && !$est_contact && empty($pages_liees)): ?>
+                <div class="row justify-content-center py-5">
+                    <div class="col-12 col-md-10 col-lg-8">
+                        <!-- NOUVEAU MESSAGE ANIMÉ POUR MENU VIDE -->
+                        <div class="empty-menu-message-container">
+                            <div class="empty-menu-message text-center reveal reveal--fade-up">
+                                <!-- Icône animée -->
+                                <div class="empty-menu-icon mb-4">
+                                    <div class="icon-wrapper">
+                                        <i class="bi <?= e($empty_message_icon) ?>"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Titre -->
+                                <h2 class="empty-menu-title h3 mb-3"><?= e($empty_message_title) ?></h2>
+
+                                <!-- Texte -->
+                                <p class="empty-menu-text mb-4"><?= e($empty_message_text) ?></p>
+
+                                <!-- Bouton CTA (optionnel) -->
+                                <?php if ($empty_message_cta && $empty_message_cta_url): ?>
+                                    <a href="<?= e($empty_message_cta_url) ?>"
+                                        class="btn btn-primary btn-lg empty-menu-cta reveal reveal-delay-1">
+                                        <i class="bi bi-arrow-right"></i> <?= e($empty_message_cta) ?>
+                                    </a>
+                                <?php endif; ?>
                             </div>
                         </div>
-                        
-                        <!-- Titre -->
-                        <h2 class="empty-menu-title h3 mb-3"><?= e($empty_message_title) ?></h2>
-                        
-                        <!-- Texte -->
-                        <p class="empty-menu-text mb-4"><?= e($empty_message_text) ?></p>
-                        
-                        <!-- Bouton CTA (optionnel) -->
-                        <?php if ($empty_message_cta && $empty_message_cta_url): ?>
-                            <a href="<?= e($empty_message_cta_url) ?>" 
-                               class="btn btn-primary btn-lg empty-menu-cta reveal reveal-delay-1">
-                                <i class="bi bi-arrow-right"></i> <?= e($empty_message_cta) ?>
-                            </a>
-                        <?php endif; ?>
                     </div>
                 </div>
-            </div>
-        </div>
-    <?php endif; ?>
+            <?php endif; ?>
 
-    <?php if ($est_contact) {
-        require __DIR__ . '/contact-form.php';
-    } ?>
+            <?php if ($est_contact) {
+                require __DIR__ . '/contact-form.php';
+            } ?>
 
-    <?php foreach ($groupes as $label => $liste): ?>
-        <?php if ($label === ''): ?>
-            <h2 class="h4 mt-4 mb-3">Dans cette rubrique</h2>
-        <?php else: ?>
-            <h2 class="h4 mt-4 mb-3"><?= e($label) ?></h2>
-        <?php endif; ?>
-        <div class="row g-3">
-            <?php foreach ($liste as $p): ?>
-                <div class="col-12 col-md-6 col-lg-4 reveal reveal--fade-up">
-                    <a class="card card-rubrique h-100 text-decoration-none" href="/<?= e($p['slug']) ?>">
-                        <div class="card-body d-flex align-items-center justify-content-between">
-                            <span><?= e($p['titre']) ?></span><i class="bi bi-arrow-right"></i>
+            <?php foreach ($groupes as $label => $liste): ?>
+                <?php if ($label === ''): ?>
+                    <h2 class="h4 mt-4 mb-3">Dans cette rubrique</h2>
+                <?php else: ?>
+                    <h2 class="h4 mt-4 mb-3"><?= e($label) ?></h2>
+                <?php endif; ?>
+                <div class="row g-3">
+                    <?php foreach ($liste as $p): ?>
+                        <div class="col-12 col-md-6 col-lg-4 reveal reveal--fade-up">
+                            <a class="card card-rubrique h-100 text-decoration-none" href="/<?= e($p['slug']) ?>">
+                                <div class="card-body d-flex align-items-center justify-content-between">
+                                    <span><?= e($p['titre']) ?></span><i class="bi bi-arrow-right"></i>
+                                </div>
+                            </a>
                         </div>
-                    </a>
+                    <?php endforeach; ?>
                 </div>
             <?php endforeach; ?>
         </div>
-    <?php endforeach; ?>
+
+        <div class="col-lg-4 py-4">
+            <div class="content-panel">
+                <?php render_sidebar(); ?>
+            </div>
+        </div>
+    </div>
 </div>

@@ -86,7 +86,7 @@ function render_page(array $item): string
     // structure liste + boutons / page
     return <<<HTML
                     <div class="container text-center" id="Page_{$id}" draggable="true" data-id='{$id}'>
-                        <div class="d-flex align-items-center justify-content-between flex-nowrap">
+                        <div class="d-flex align-items-center justify-content-between flex-nowrap rounded-6">
                             <a class="list-group-item list-group-item-action flex-grow-1 text-truncate" aria-current="true" id="Page_label_{$id}">
                                 <i class="bi bi-arrows-move"></i> {$titre}
                             </a>

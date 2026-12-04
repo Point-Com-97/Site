@@ -111,7 +111,7 @@ function list_menus(): array
 function list_pages_footer(): array
 {
     $pages_legal = [
-        'registre' => ['label' => 'Registre public', 'page' => 'registre'],
+        'registre' => ['label' => 'Registre public d\'accessibilité', 'page' => 'registre'],
         'mentions-legales' => ['label' => 'Mentions légales', 'page' => 'mentions-legales'],
         'cgv' => ['label' => 'Conditions générales de vente', 'page' => 'cgv'],
         'cgu' => ['label' => "Conditions générales d’utilisation", 'page' => 'cgu'],
