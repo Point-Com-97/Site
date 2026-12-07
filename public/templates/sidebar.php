@@ -13,7 +13,6 @@ function sidebar(string $titre, array $liste): void
     if (empty($liste)) {
         echo 'Aucun contenu pour le moment';
         echo '</div>';
-        echo '</div>';
     } else {
 
         echo "<ul class='list-group'>";

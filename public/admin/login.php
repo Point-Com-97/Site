@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Page de connexion à l'administration.
  * Protection : CSRF, rate limiting (5 tentatives / 30s), session sécurisée.
@@ -81,45 +82,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$lock) {
 
 <body>
 
-    <?php if ($lock): ?>
-        <div class="alert alert-warning container-fluid col-6 mx-auto mt-3" role="alert">
-            Trop de tentatives échouées. Réessayez dans <?= (int) $time_remaining ?> secondes.
-        </div>
-    <?php else: ?>
-        <?php if ($message_erreur !== ''): ?>
-            <div class="alert alert-danger container-fluid col-6 mx-auto mt-3" role="alert">
-                <?= e($message_erreur) ?>
+        <?php if ($lock): ?>
+            <div class="alert alert-warning container-fluid col-6 mx-auto mt-3 w-75" role="alert">
+                Trop de tentatives échouées. Réessayez dans <?= (int) $time_remaining ?> secondes.
             </div>
+        <?php else: ?>
+            <?php if ($message_erreur !== ''): ?>
+                <div class="alert alert-danger container-fluid col-6 mx-auto mt-3 w-75" role="alert">
+                    <?= e($message_erreur) ?>
+                </div>
+            <?php endif; ?>
+            <form class="form_login container-fluid d-grid gap-2 col-6 mx-auto" method="post" action="login.php">
+                <h1>Connexion</h1>
+
+                <div class="input-group mb-3">
+                    <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                    <div class="form-floating">
+                        <input name="user_id" type="text" class="form-control" id="user_id" placeholder="Identifiant" required autocomplete="username">
+                        <label for="floatingInputGroup1">Identifiant*</label>
+                    </div>
+                    <div class="invalid-feedback">
+                        Identifiant requis
+                    </div>
+                </div>
+
+                <div class="input-group mb-3">
+                    <span class="input-group-text"><i class="bi bi-key-fill"></i></span>
+                    <div class="form-floating">
+                        <input name="user_password" type="password" class="form-control" id="user_password" placeholder="Mot de passe" required autocomplete="current-password">
+                        <label for="InputPassword">Mot de passe*</label>
+                    </div>
+                    <div class="invalid-feedback">
+                        Mot de passe requis
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">CONNEXION</button>
+                <input type="hidden" name="csrf_token" value="<?= generer_csrf_token() ?>">
+            </form>
         <?php endif; ?>
-        <form class="form_login container-fluid d-grid gap-2 col-6 mx-auto" method="post" action="login.php">
-            <h1>Connexion</h1>
-
-            <div class="input-group mb-3">
-                <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
-                <div class="form-floating">
-                    <input name="user_id" type="text" class="form-control" id="user_id" placeholder="Identifiant" required autocomplete="username">
-                    <label for="floatingInputGroup1">Identifiant*</label>
-                </div>
-                <div class="invalid-feedback">
-                    Identifiant requis
-                </div>
-            </div>
-
-            <div class="input-group mb-3">
-                <span class="input-group-text"><i class="bi bi-key-fill"></i></span>
-                <div class="form-floating">
-                    <input name="user_password" type="password" class="form-control" id="user_password" placeholder="Mot de passe" required autocomplete="current-password">
-                    <label for="InputPassword">Mot de passe*</label>
-                </div>
-                <div class="invalid-feedback">
-                    Mot de passe requis
-                </div>
-            </div>
-            <button type="submit" class="btn btn-primary">Connexion</button>
-            <input type="hidden" name="csrf_token" value="<?= generer_csrf_token() ?>">
-        </form>
-    <?php endif; ?>
-
 </body>
 
 </html>

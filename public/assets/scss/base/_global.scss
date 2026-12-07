@@ -2142,3 +2142,12 @@ svg {
 .ratio-21x9 {
   aspect-ratio: 21 / 9;
 }
+
+.form_login {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
