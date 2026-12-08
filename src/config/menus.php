@@ -112,9 +112,10 @@ function list_pages_footer(): array
 {
     $pages_legal = [
         'registre' => ['label' => 'Registre public d\'accessibilité', 'page' => 'registre'],
-        'politique-de-confidentialite' => ['label' => 'Politique de confidentialité', 'page' => 'politique-de-confidentialite'],
+        'cgv' => ['label' => 'Conditions générales de vente', 'page' => 'cgv'],
         'cgu' => ['label' => "Conditions générales d’utilisation", 'page' => 'cgu'],
         'reglement-interieur' => ['label' => "Règlement intérieur", 'page' => 'reglement-interieur'],
+        'politique-de-confidentialite' => ['label' => 'Politique de confidentialité', 'page' => 'politique-de-confidentialite'],
     ];
 
     return $pages_legal;
