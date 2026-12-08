@@ -116,6 +116,7 @@ function list_pages_footer(): array
         'cgu' => ['label' => "Conditions générales d’utilisation", 'page' => 'cgu'],
         'reglement-interieur' => ['label' => "Règlement intérieur", 'page' => 'reglement-interieur'],
         'politique-de-confidentialite' => ['label' => 'Politique de confidentialité', 'page' => 'politique-de-confidentialite'],
+        'la-mobilite-nationale-et-internationale-en-guyane' => ['label' => 'LA MOBILITE NATIONALE ET INTERNATIONALE EN GUYANE', 'page' => 'la-mobilite-nationale-et-internationale-en-guyane']
     ];
 
     return $pages_legal;

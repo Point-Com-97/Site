@@ -83,7 +83,7 @@ function current_year(): int
 </section>
 
 <div class="menu-title">
-    <h1>Nos partenaires</h1>
+    <h1 class="text-center bg-primary text-white py-3">Nos partenaires</h1>
     <section class="partenaires container pb-4 menu-block">
         <ul class="partenaires-piste">
             <?php for ($copie = 0; $copie <= 1; $copie++): ?>
