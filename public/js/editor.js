@@ -2,6 +2,7 @@
 const quill = new Quill('#quill-editor', {
     theme: 'snow',
     modules: {
+        // Configuration de la toolbar avec les options disponibles tableau de boutons et de menus déroulants
         toolbar: [
             [{ 'header': [1, 2, 3, false] }],
             ['bold', 'italic', 'underline', 'strike'],
@@ -16,9 +17,55 @@ const quill = new Quill('#quill-editor', {
             [{ 'direction': 'rtl' }],
             ['image', 'video'],
             ['clean']
-        ]
+        ],
+        // Objet de configuration pour l'upload d'image
+        uploader: {
+            mimetypes: ['image/png', 'image/jpeg', 'image/gif', 'image/webp'],
+            handler: gererFichiersColles
+        }
+
     }
 });
+
+async function gererFichiersColles(range, files) {
+
+    if (range.length > 0) {
+        quill.deleteText(range.index, range.length);
+    }
+
+    const index = range.index;
+
+    for (const file of files) {
+        if (file.type.startsWith('image/')) {
+            const url = await UploadImage(file);
+            quill.insertEmbed(index, 'image', url, 'user');
+            index++;
+        } else {
+            show_message(`Le fichier ${file.name} n'est pas une image`);
+        }
+    }
+    quill.setSelection(range.index + 1);
+}
+
+
+// Fonction pour uploader une image via AJAX et l'insérer dans l'éditeur Quill
+async function UploadImage(file) {
+    const formData = new FormData();
+    formData.append('media', file);
+    formData.append('csrf_token', document.querySelector('[name="csrf_token"]').value);
+    const url = '/admin/media/upload-ajax.php';
+
+    return fetch(url, { method: 'POST', body: formData })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                return data.url; // Retourne l'URL de l'image uploadée
+            } else {
+                show_message('Échec de l\'upload de l\'image');
+            }
+        })
+};
+
 
 // Gestion de l'upload d'image via le bouton de la toolbar format ajax pour Quill
 const toolbar = quill.getModule('toolbar');
@@ -27,37 +74,29 @@ toolbar.addHandler('image', function () {
     input.setAttribute('type', 'file');
     input.setAttribute('accept', 'image/*');
     input.click();
-
     input.onchange = function () {
         const file = input.files[0];
         if (!file) return;
-
-        const formData = new FormData();
-        formData.append('media', file);
-        formData.append('csrf_token', document.querySelector('[name="csrf_token"]').value);
-
-        fetch('/admin/media/upload-ajax.php', {
-            method: 'POST',
-            body: formData
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    const range = quill.getSelection(true);
-                    quill.insertEmbed(range.index, 'image', data.url);
-                } else {
-                    show_message('Échec de l\'upload de l\'image');
-                }
-            });
-    };
+        UploadImage(file).then(url => {
+            const range = quill.getSelection();
+            quill.insertEmbed(range.index, 'image', url, 'user');
+            quill.setSelection(range.index + 1);
+        });
+    }
 });
 
-// Supprimer un bloc via la méthode fetch et la méthode GET
+// Supprimer un bloc via AJAX
 function remove_items_bloc(id, csrf) {
     if (!confirm('Supprimer ce bloc définitivement ?')) {
         return;
     }
-    fetch(`/admin/pages/delete.php?id=${id}&csrf_token=${csrf}`)
+    const data = new FormData();
+
+    data.append('id', id);
+    data.append('csrf_token', csrf);
+    const url = `/admin/pages/delete.php`;
+
+    fetch(url, { method: 'POST', body: data })
         .then(response => response.json())
         .then(data => {
             if (data.success) {
@@ -167,7 +206,7 @@ document.querySelectorAll('.add_form_bloc').forEach(function (form) {
         add_bloc(form);
     });
 });
-
+et
 
 
 // Masquer ou afficher les champs en fonction du type de bloc sélectionné

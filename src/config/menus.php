@@ -114,9 +114,8 @@ function list_pages_footer(): array
         'registre' => ['label' => 'Registre public d\'accessibilité', 'page' => 'registre'],
         'cgv' => ['label' => 'Conditions générales de vente', 'page' => 'cgv'],
         'cgu' => ['label' => "Conditions générales d’utilisation", 'page' => 'cgu'],
-        'reglement-interieur' => ['label' => "Règlement intérieur", 'page' => 'reglement-interieur'],
         'politique-de-confidentialite' => ['label' => 'Politique de confidentialité', 'page' => 'politique-de-confidentialite'],
-        'la-mobilite-nationale-et-internationale-en-guyane' => ['label' => 'LA MOBILITE NATIONALE ET INTERNATIONALE EN GUYANE', 'page' => 'la-mobilite-nationale-et-internationale-en-guyane']
+        'la-mobilite-nationale-et-internationale-en-guyane' => ['label' => 'La mobilité nationale et internationale en guyane', 'page' => 'la-mobilite-nationale-et-internationale-en-guyane']
     ];
 
     return $pages_legal;

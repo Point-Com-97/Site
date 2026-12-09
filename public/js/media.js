@@ -1,5 +1,11 @@
 function charger_medias(critere, csrf) {
-    fetch(`/admin/media/endpoint/sort.php?tri=${critere}&csrf_token=${csrf}`)
+
+    const data = new FormData();
+    data.append('tri', critere);
+    data.append('csrf_token', csrf);
+    const url = `/admin/media/endpoint/sort.php`;
+
+    fetch(url, { method: 'POST', body: data })
         .then(response => response.json())
         .then(data => {
             document.getElementById('media-grid').innerHTML = data.html;
@@ -23,7 +29,12 @@ function remove_media(id, csrf) {
         return;
     }
 
-    fetch(`/admin/media/endpoint/delete.php?id=${id}&csrf_token=${csrf}`)
+    const data = new FormData();
+    data.append('id', id);
+    data.append('csrf_token', csrf);
+    const url = `/admin/media/endpoint/delete.php`;
+
+    fetch(url, { method: 'POST', body: data })
         .then(response => response.json())
         .then(data => {
             if (data.success) {

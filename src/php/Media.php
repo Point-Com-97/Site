@@ -21,7 +21,7 @@ class Media
         } catch (PDOException $e) {
             error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
 
-            return $stmt = [];
+            return [];
         }
     }
 
@@ -33,7 +33,7 @@ class Media
             $tri = 'created_at'; // valeur par défaut si quelque chose d'inattendu arrive
         }
         try {
-            // Requête SQL pour récupérer les éléments du menu avec les slugs des pages associées via une jointure et alias pour les colonnes
+            // Requête SQL pour récupérer les éléments de la table "medias" triés par la colonne spécifiée
             $stmt = $this->pdo->query("SELECT * FROM medias ORDER BY $tri");
 
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -41,7 +41,27 @@ class Media
 
             error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
 
-            return $stmt = [];
+            return [];
+        }
+    }
+
+
+        public function getAllImages()
+    {
+        $type = 'image';
+        try {
+            // Requête SQL pour récupérer les médias de type image 
+            $stmt = $this->pdo->prepare("SELECT * FROM medias WHERE type = ? ORDER BY created_at");
+
+            $stmt->execute([$type]);
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        } catch (PDOException $e) {
+
+            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+
+            return [];
         }
     }
 

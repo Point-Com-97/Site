@@ -3,8 +3,6 @@
  * Rendu d'un média dans l'interface d'administration.
  */
 
-require_once __DIR__ . '/../../../src/php/helpers.php';
-
 function render_media(array $media)
 {
     $csrf = generer_csrf_token();

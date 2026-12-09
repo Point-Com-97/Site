@@ -36,7 +36,7 @@ try {
     }
 
     $bloc_info = $bloc->getByPageId($id);
-    $all_medias = $media->getAll();
+    $all_medias = $media->getAllImages();
     $csrf = generer_csrf_token();
 
     $media_options = '';
