@@ -24,6 +24,7 @@ class HtmlSanitizer
         'global' => ['class', 'style'],
         'a'      => ['href', 'title', 'target', 'rel'],
         'img'    => ['src', 'alt', 'width', 'height', 'loading'],
+        'li' => ['data-list'],
     ];
 
     private const SCHEMAS_AUTORISES = ['http', 'https', 'mailto'];
