@@ -82,7 +82,7 @@ $flash = get_flash();
 <script src="/js/search.js"></script>
 <script src="/js/public.js" defer></script>
 <?php if (!empty($_SESSION['admin_id'])) : ?>
-    <script src="/js/toast.js?v=0.2"></script>
+    <script src="/js/toast.js?v=0.4"></script>
     <script src="/assets/vendor/quill/quill.js"></script>
     <script src="/js/media.js?v=0.5"></script>
     <script src="/js/dashboard.js?v=0.2"></script>
