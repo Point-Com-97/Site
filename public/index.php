@@ -62,8 +62,8 @@ try {
     // Nettoyage et décodage de l'URI
     $chemin = trim(rawurldecode((string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)), '/');
 
-    // "/" = accueil ; "/centre-de-formation" est redirigé vers "/" (une seule URL par page)
-    if (in_array($chemin, [ACCUEIL, 'accueil'], true)) {
+    // les élement sont redirigé vers "/" (une seule URL par page)
+    if (in_array($chemin, [ACCUEIL, 'accueil', 'index.php'] , true)) {
         header('Location: /', true, 301);
         exit;
     }

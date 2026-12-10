@@ -14742,6 +14742,12 @@ svg {
   background-color: rgb(228, 243, 255);
 }
 
+p.ql-align-justify img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .card {
   position: relative;
   display: flex;

@@ -13,42 +13,42 @@ $flash = get_flash();
         <div class="row g-3 footer-grid">
             <div class="col-12 col-md-6 col-lg-3">
                 <div class="footer-block">
-                    <h5 class="footer-title"><i class="bi bi-building-fill"></i>Pôle de Cayenne :</h5>
-                    <p class="footer-text mb-1"><i class="bi bi-telephone-fill"></i><a href="tel:+594313724"> 05 94 31 37 24</a></p>
-                    <a class="footer-text mb-0" href="https://maps.app.goo.gl/Q2CUJc5bFmXquZ7i8" target="_blank" rel="noopener noreferrer"><i class="bi bi-geo-alt-fill"></i> 77 Rue René Jadfard 97300 Cayenne</a>
-                    <p class="footer-text mb-0"><i class="bi bi-envelope-fill"></i> <a href="mailto:contact@cfa-pcom.fr">contact@cfa-pcom.fr</a></p>
+                    <h5 class="footer-title"><i class="bi bi-building-fill" aria-hidden="true"></i>Pôle de Cayenne :</h5>
+                    <p class="footer-text mb-1"><i class="bi bi-telephone-fill" aria-hidden="true"></i><a href="tel:+594313724"> 05 94 31 37 24</a></p>
+                    <a class="footer-text mb-0" href="https://maps.app.goo.gl/Q2CUJc5bFmXquZ7i8" target="_blank" rel="noopener noreferrer"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> 77 Rue René Jadfard 97300 Cayenne</a>
+                    <p class="footer-text mb-0"><i class="bi bi-envelope-fill" aria-hidden="true"></i> <a href="mailto:contact@cfa-pcom.fr">contact@cfa-pcom.fr</a></p>
 
-                    <h5 class="footer-title pt-3"><i class="bi bi-building-fill"></i>Pôle de Matoury </h5>
-                    <p class="footer-text mb-1"><i class="bi bi-telephone-fill"></i><a href="tel:+594281905"> 05 94 28 19 05</a></p>
-                    <a class="footer-text mb-0 pt-1" href="https://maps.app.goo.gl/zFjF2v5456S49M9m9" target="_blank" rel="noopener noreferrer"><i class="bi bi-geo-alt-fill"></i> 5 rue Orapus – Parc d’Activité Horizon 97351 Matoury</a>
-                    <p class="footer-text mb-0"><i class="bi bi-envelope-fill"></i> <a href="mailto:pcb@cfa-pcom.fr">pcb@cfa-pcom.fr</a></p>
+                    <h5 class="footer-title pt-3"><i class="bi bi-building-fill" aria-hidden="true"></i>Pôle de Matoury </h5>
+                    <p class="footer-text mb-1"><i class="bi bi-telephone-fill" aria-hidden="true"></i><a href="tel:+594281905"> 05 94 28 19 05</a></p>
+                    <a class="footer-text mb-0 pt-1" href="https://maps.app.goo.gl/zFjF2v5456S49M9m9" target="_blank" rel="noopener noreferrer"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> 5 rue Orapus – Parc d’Activité Horizon 97351 Matoury</a>
+                    <p class="footer-text mb-0"><i class="bi bi-envelope-fill" aria-hidden="true"></i> <a href="mailto:pcb@cfa-pcom.fr">pcb@cfa-pcom.fr</a></p>
                 </div>
             </div>
 
             <div class="col-12 col-md-6 col-lg-3">
                 <div class="footer-block">
-                    <h5 class="footer-title"><i class="bi bi-clock-fill"></i>Horaires</h5>
+                    <h5 class="footer-title"><i class="bi bi-clock-fill" aria-hidden="true"></i>Horaires</h5>
                     <p class="footer-text mb-1">Lundi - Vendredi</p>
                     <p class="footer-text mb-1"> Matin : 08:30 - 12:30</p>
                     <p class="footer-text mb-1"> Après-midi : 13:30 - 16:15</p>
-                    <h5 class="footer-title pt-3"><i class="bi bi-share-fill"></i> Réseaux sociaux</h5>
+                    <h5 class="footer-title pt-3"><i class="bi bi-share-fill" aria-hidden="true"></i> Réseaux sociaux</h5>
                     <div class="social-links">
                         <a href="https://www.facebook.com/association.pointcom" target="_blank"
-                            rel="noopener noreferrer"><i class="bi bi-facebook"></i> FACEBOOK</a>
-                        <a href="https://www.instagram.com/point_com_/" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i> INSTAGRAM</a>
+                            rel="noopener noreferrer"><i class="bi bi-facebook"></i> aria-hidden="true" FACEBOOK</a>
+                        <a href="https://www.instagram.com/point_com_/" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i aria-hidden="true"> INSTAGRAM</a>
                     </div>
                 </div>
             </div>
 
             <div class="col-12 col-md-6 col-lg-3">
                 <div class="footer-block">
-                    <h5 class="footer-title"><i class="bi bi-buildings-fill"></i>Nos Partenaires</h5>
+                    <h5 class="footer-title"><i class="bi bi-buildings-fill" aria-hidden="true"></i>Nos Partenaires</h5>
                     <div class="list-group">
                         <?php foreach (list_partenaires() as $cle => $p): ?>
                             <?php if (!$p['url']): ?>
                                 <span><?= e($p['nom']) ?></span>
                             <?php else: ?>
-                                <a href="<?= e($p['url']) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= e($p['nom']) ?>"><?= e($p['nom']) ?></a>
+                                <a href="<?= e($p['url']) ?>" target="_blank" rel="noopener noreferrer" ><?= e($p['nom']) ?></a>
                             <?php endif; ?>
                         <?php endforeach; ?>
                     </div>
@@ -57,7 +57,7 @@ $flash = get_flash();
 
             <div class="col-12 col-md-6 col-lg-3">
                 <div class="footer-block">
-                    <p class="footer-title fs-5"><i class="bi bi-patch-check-fill"></i>Centre de formation agréé</p>
+                    <p class="footer-title fs-5"><i class="bi bi-patch-check-fill" aria-hidden="true"></i>Centre de formation agréé</p>
                     <a class="footer-text"
                         href="https://certifopac.fr/qualiopi/certification/verification/?siren=440640456"
                         target="_blank" rel="noopener noreferrer"><img src="/assets/image/QV2.webp" class="img-fluid" alt="Certification Qualiopi"></a>
@@ -66,7 +66,7 @@ $flash = get_flash();
 
             <div class="col-12 col-md-6 col-lg-3">
                 <div class="footer-block">
-                    <h5 class="footer-title"><i class="bi bi-info-square-fill"></i>A propos</h5>
+                    <h5 class="footer-title"><i class="bi bi-info-square-fill" aria-hidden="true"></i>A propos</h5>
                     <?php foreach (list_pages_footer() as $cle => $p):
                         $href = '/' . $p['page'];
                     ?>

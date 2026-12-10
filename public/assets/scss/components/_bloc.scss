@@ -50,3 +50,10 @@
     box-shadow: $box-shadow-sm;
     background-color: rgb(228, 243, 255);
 }
+
+// Alignerment des images dans les blocs de texte quill.js
+p.ql-align-justify img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
