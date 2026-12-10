@@ -57,7 +57,7 @@ function toggle_visible(id, csrf) {
 
                     show_message(etait_visible ? 'Page passée hors-ligne' : 'Page passée en ligne', 'success');
                 } else {
-                    show_message('Echec de la tentative');
+                    show_message('Echec de la tentative', 'danger');
                 }
             })
             .catch(error => {
@@ -98,7 +98,7 @@ function edit(id, menu_slug, titre, meta_description, csrf) {
                     modalInstance.hide();
                     setTimeout(() => location.reload(), 800);
                 } else {
-                    show_message('Echec de la modification');
+                    show_message('Echec de la modification', 'danger');
                 }
             })
             .catch(error => {
@@ -139,7 +139,7 @@ function add(titre, menu_slug, meta_description, csrf) {
 
                     setTimeout(() => location.reload(), 800);
                 } else {
-                    show_message('Echec de la ajout');
+                    show_message('Echec de la ajout', 'danger');
                 }
             })
             .catch(error => {

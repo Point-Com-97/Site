@@ -15,10 +15,10 @@ function render_media(array $media)
     if ($type === 'pdf') {
         return <<< HTML
             <div class="col" data-id="{$mediaId}">
-                <div class="card">
+                <div class="card card-media">
                     <img src="/assets/image/pdf.webp" class="card-img-top" alt="{$titre}">
                     <div class="card-body">
-                        <h5 class="card-title">{$titre}</h5>
+                        <h5 class="text-truncate" title="{$titre}">{$titre}</h5>
                         <p class="card-text">Date de création : {$date}</p>
                     </div>
                     <div class="btn-group">
@@ -32,10 +32,10 @@ function render_media(array $media)
     // Par défaut : image
     return <<< HTML
         <div class="col" data-id="{$mediaId}">
-            <div class="card">
+            <div class="card card-media">
                 <img src="{$url}" class="card-img-top img-thumbnail" alt="{$titre}">
                 <div class="card-body">
-                    <h5 class="card-title">{$titre}</h5>
+                    <h5 class="text-truncate" title="{$titre}">{$titre}</h5>
                     <p class="card-text">Date de création : {$date}</p>
                 </div>
                 <div class="btn-group">

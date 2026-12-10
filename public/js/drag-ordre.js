@@ -61,11 +61,12 @@ function envoyer_nouvel_ordre(conteneur, selecteur_items, type, csrf_token) {
                 if (data.success) {
                     show_message('Ordre mis à jour', 'success');
                 } else {
-                    show_message('Échec de la mise à jour de l\'ordre');
+                    show_message('Échec de la mise à jour de l\'ordre', 'danger');
                 }
             });
     } catch (error) {
         console.error('Erreur lors de l\'envoi du nouvel ordre:', error);
+        show_message('Erreur lors de l\'envoi du nouvel ordre:', 'danger');
     }
 }
 

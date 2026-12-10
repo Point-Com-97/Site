@@ -491,3 +491,22 @@ $hover-scale: 1.05;
     }
   }
 }
+
+.card-media {
+  height: 450px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: $border-radius;
+  
+  .card-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+  
+  &:hover .card-img-top,
+  &:focus-within .card-img-top {
+    transform: scale(1.05);
+  }
+}

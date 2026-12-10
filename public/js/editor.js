@@ -15,14 +15,14 @@ const quill = new Quill('#quill-editor', {
             [{ 'indent': '-1' }, { 'indent': '+1' }],
             [{ 'align': [] }],
             [{ 'direction': 'rtl' }],
-            ['image', 'video'],
+            ['image', 'video', 'pdf'], // bouton personnalisé pour l'upload d'image
             ['clean']
         ],
         // Objet de configuration pour l'upload d'image
         uploader: {
-            mimetypes: ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/jpg'],
+            mimetypes: ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'application/pdf'], // types de fichiers autorisés
             handler: gererFichiersColles
-        }
+        },
 
     }
 });
@@ -37,19 +37,33 @@ async function gererFichiersColles(range, files) {
 
     for (const file of files) {
         if (file.type.startsWith('image/')) {
-            const url = await UploadImage(file);
+            const url = await UploadMedia(file);
+            if(!url) {
+                show_message(`Échec de l'upload de l'image ${file.name}`, 'danger');
+                continue;
+            }
             quill.insertEmbed(index, 'image', url, 'user');
             index++;
+        } else if (file.type === 'application/pdf') {
+            const url = await UploadMedia(file);
+            if(!url) {
+                show_message(`Échec de l'upload du PDF ${file.name}`, 'danger');
+                continue;
+            }
+            const titre = file.name;
+            quill.insertText(index, titre, {'link': url}, 'user');
+            show_message(`Succès de l'upload du PDF ${file.name}`, 'success');
+            index++;
         } else {
-            show_message(`Le fichier ${file.name} n'est pas une image`);
+            show_message(`Le fichier ${file.name} n'est pas une image ni un PDF`, 'danger');
         }
     }
-    quill.setSelection(range.index + 1);
+    quill.setSelection(index);
 }
 
 
 // Fonction pour uploader une image via AJAX et l'insérer dans l'éditeur Quill
-async function UploadImage(file) {
+async function UploadMedia(file) {
     const formData = new FormData();
     formData.append('media', file);
     formData.append('csrf_token', document.querySelector('[name="csrf_token"]').value);
@@ -59,16 +73,16 @@ async function UploadImage(file) {
         .then(response => response.json())
         .then(data => {
             if (data.success) {
-                return data.url; // Retourne l'URL de l'image uploadée
+                return data.url; // Retourne l'URL du média uploadé
             } else {
-                show_message('Échec de l\'upload de l\'image');
+                show_message('Échec de l\'upload du média.', 'danger');
             }
         })
 };
 
+const toolbar = quill.getModule('toolbar');
 
 // Gestion de l'upload d'image via le bouton de la toolbar format ajax pour Quill
-const toolbar = quill.getModule('toolbar');
 toolbar.addHandler('image', function () {
     const input = document.createElement('input');
     input.setAttribute('type', 'file');
@@ -77,8 +91,8 @@ toolbar.addHandler('image', function () {
     input.onchange = function () {
         const file = input.files[0];
         if (!file) return;
-        UploadImage(file).then(url => {
-            const range = quill.getSelection();
+        UploadMedia(file).then(url => {
+            const range = quill.getSelection(true);
             quill.insertEmbed(range.index, 'image', url, 'user');
             quill.setSelection(range.index + 1);
         });
@@ -106,7 +120,7 @@ function remove_items_bloc(id, csrf) {
                 bloc.remove();
 
             } else {
-                show_message('La suppression a échoué.');
+                show_message('La suppression a échoué.', 'danger');
             }
         });
 }
@@ -131,7 +145,7 @@ function add_bloc(form) {
                 show_message(mode === 'update' ? 'Bloc modifié' : 'Bloc ajouté', 'success');
                 setTimeout(() => location.reload(), 800);
             } else {
-                show_message('Échec');
+                show_message('Échec de la requête. Veuillez réessayer.', 'danger');
             }
         });
 }

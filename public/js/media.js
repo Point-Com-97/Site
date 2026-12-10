@@ -12,7 +12,7 @@ function charger_medias(critere, csrf) {
         })
         .catch(error => {
             console.error('Erreur lors du tri :', error);
-            show_message('Erreur lors du tri.');
+            show_message('Erreur lors du tri.', 'danger');
         });
 }
 
@@ -40,8 +40,9 @@ function remove_media(id, csrf) {
             if (data.success) {
              const media = document.querySelector(`[data-id="${id}"]`);
                media.remove();
+               show_message('Suppression réussie.', 'success');
             } else {
-                show_message('La suppression a échoué.');
+                show_message('La suppression a échoué.', 'danger');
             }
         });
 }

@@ -33,6 +33,7 @@ if (!$validation['success']) {
 
 $extension = $validation['extension'];
 $nomOriginal = $validation['nom_original'];
+$categorie = $validation['type'];
 
 // Génération d'un nom unique sécurisé
 $newName = UploadSecurise::nomUnique($extension);
@@ -61,9 +62,9 @@ require_once __DIR__ . '/../../../data/config/database.php';
 try {
     $pdo = getConnexion();
     $stmt = $pdo->prepare("INSERT INTO medias (titre, type, url) VALUES (?, ?, ?)");
-    $stmt->execute([$nomOriginal, 'image', $urlFile]);
+    $stmt->execute([$nomOriginal, $categorie, $urlFile]);
 
-    echo json_encode(['success' => true, 'url' => $urlFile]);
+    echo json_encode(['success' => true, 'url' => $urlFile, 'titre' => $nomOriginal, 'type' => $categorie]);
 } catch (PDOException $e) {
     @unlink($targetFile);
     error_log("Erreur lors de l'insertion : " . $e->getMessage() . "\n", 3, __DIR__ . "/../../../var/tmp/erreur.log");
