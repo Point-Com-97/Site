@@ -206,8 +206,6 @@ document.querySelectorAll('.add_form_bloc').forEach(function (form) {
         add_bloc(form);
     });
 });
-et
-
 
 // Masquer ou afficher les champs en fonction du type de bloc sélectionné
 const blocType = document.getElementById('bloc_type');

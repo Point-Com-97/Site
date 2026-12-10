@@ -83,7 +83,7 @@ switch ($type) {
                     ]
                 ]
             ],
-            "classes" => $classes
+            'classes' => $classes
         ];
         break;
 
@@ -108,7 +108,7 @@ switch ($type) {
             $ligne_count++;
         }
 
-        $donnees = ["nom" => $name_tab, "colonnes" => $all_col, "lignes" => $all_lignes, "classes" => $classes];
+        $donnees = ["nom" => $name_tab, "colonnes" => $all_col, "lignes" => $all_lignes, 'classes' => $classes];
         break;
 
     default:

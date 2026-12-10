@@ -8,7 +8,6 @@ function render_bloc(array $item)
     $type = $item['type'];
     $data = json_decode($item['donnees'], true) ?: [];
     $csrf = generer_csrf_token();
-    $classes = htmlspecialchars($data['classes'] ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $json = htmlspecialchars(json_encode($data), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
     $apercu = '';
