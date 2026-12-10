@@ -20,7 +20,7 @@ const quill = new Quill('#quill-editor', {
         ],
         // Objet de configuration pour l'upload d'image
         uploader: {
-            mimetypes: ['image/png', 'image/jpeg', 'image/gif', 'image/webp'],
+            mimetypes: ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/jpg'],
             handler: gererFichiersColles
         }
 
