@@ -15,7 +15,7 @@ const quill = new Quill('#quill-editor', {
             [{ 'indent': '-1' }, { 'indent': '+1' }],
             [{ 'align': [] }],
             [{ 'direction': 'rtl' }],
-            ['image', 'video', 'pdf'], // bouton personnalisé pour l'upload d'image
+            ['image', 'video'], // bouton personnalisé pour l'upload d'image
             ['clean']
         ],
         // Objet de configuration pour l'upload d'image
