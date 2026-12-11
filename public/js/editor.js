@@ -43,6 +43,7 @@ async function gererFichiersColles(range, files) {
                 continue;
             }
             quill.insertEmbed(index, 'image', url, 'user');
+            show_message(`Succès de l'upload de l'image ${file.name}`, 'success');
             index++;
         } else if (file.type === 'application/pdf') {
             const url = await UploadMedia(file);

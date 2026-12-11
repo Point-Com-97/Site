@@ -34,8 +34,8 @@ $flash = get_flash();
                     <h5 class="footer-title pt-3"><i class="bi bi-share-fill" aria-hidden="true"></i> Réseaux sociaux</h5>
                     <div class="social-links">
                         <a href="https://www.facebook.com/association.pointcom" target="_blank"
-                            rel="noopener noreferrer"><i class="bi bi-facebook"></i> aria-hidden="true" FACEBOOK</a>
-                        <a href="https://www.instagram.com/point_com_/" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i aria-hidden="true"> INSTAGRAM</a>
+                            rel="noopener noreferrer"><i class="bi bi-facebook" aria-hidden="true"></i>  FACEBOOK</a>
+                        <a href="https://www.instagram.com/point_com_/" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram" aria-hidden="true"></i> INSTAGRAM</a>
                     </div>
                 </div>
             </div>
@@ -87,7 +87,7 @@ $flash = get_flash();
     <script src="/js/media.js?v=0.5"></script>
     <script src="/js/dashboard.js?v=0.2"></script>
     <script src="/js/drag-ordre.js?v=0.2"></script>
-    <script src="/js/editor.js?v=0.6"></script>
+    <script src="/js/editor.js?v=0.7"></script>
 <?php endif; ?>
 
     
