@@ -300,3 +300,29 @@ $border-radius: 0.375rem;
     }
   }
 }
+
+// --------------------------------------------
+// 9. MEGA-MENU : COLONNES DYNAMIQUES PAR SOUS-MENU
+// Une colonne par groupe rempli (grille auto-fit), empilement en une
+// colonne sous 992px (le menu mobile existant reste inchangé).
+// Sélecteur à deux classes : même spécificité que .nav-hover .dropdown-menu,
+// placé après lui dans le fichier pour que display:grid gagne le duel.
+// --------------------------------------------
+
+.dropdown-menu.dropdown-menu-mega {
+  @media (min-width: 992px) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: $spacer $spacer-lg;
+    width: min(90vw, 56rem);
+    max-width: calc(100vw - 3rem); // empêche le menu de sortir de l'écran (libellés coupés)
+    padding: $spacer $spacer-lg;
+  }
+
+  // Bootstrap force white-space: nowrap sur .dropdown-item :
+  // à retirer dans les colonnes sinon les titres longs débordent
+  .dropdown-item,
+  .dropdown-header {
+    white-space: normal;
+  }
+}

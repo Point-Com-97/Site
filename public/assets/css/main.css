@@ -17187,4 +17187,5 @@ p.ql-align-justify img {
   overflow: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
-}/*# sourceMappingURL=main.css.map */
+}/*# sourceMappingURL=main.css.map *//* ===== v2.32 : mega-menu nav (colonnes dynamiques par sous-menu) - genere depuis _navbar.scss section 9, recompiler pour integre ===== */
+@media (min-width:992px){.dropdown-menu.dropdown-menu-mega{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem 1.5rem;width:min(90vw,56rem);max-width:calc(100vw - 3rem);padding:1rem 1.5rem}}.dropdown-menu.dropdown-menu-mega .dropdown-item,.dropdown-menu.dropdown-menu-mega .dropdown-header{white-space:normal}

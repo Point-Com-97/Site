@@ -19,7 +19,7 @@ $csrf_logout = generer_csrf_token();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/main.css?v=2.31">
+    <link rel="stylesheet" href="/assets/css/main.css?v=2.32">
     <link rel="stylesheet" href="/assets/vendor/quill/quill.snow.css">
      <title>Admin - Point Com</title>
 </head>

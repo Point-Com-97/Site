@@ -74,6 +74,7 @@ async function UploadMedia(file) {
         .then(response => response.json())
         .then(data => {
             if (data.success) {
+                show_message(`Succès de l'upload de l'image`, 'success');
                 return data.url; // Retourne l'URL du média uploadé
             } else {
                 show_message(data.message || 'Échec de l\'upload du média.', 'danger');

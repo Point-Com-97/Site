@@ -50,7 +50,7 @@ function menu_href(array $m): string
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/webp" href="/assets/image/ico.webp">
-    <link rel="stylesheet" href="/assets/css/main.css?v=2.31">
+    <link rel="stylesheet" href="/assets/css/main.css?v=2.32">
     <link rel="stylesheet" href="/assets/vendor/quill/quill.snow.css">
 
     <title><?= $titre_page ?> - Point Com</title>
@@ -97,15 +97,23 @@ function menu_href(array $m): string
                                         <span class="visually-hidden">Ouvrir le sous-menu <?= e($m['label']) ?></span>
                                     </button>
                                 </div>
-                                <ul class="dropdown-menu">
-                                    <?php if (!empty($m['sous_menus'])): ?>
-                                        <?php foreach (group_by_sous_menu($pages_menu, $m['sous_menus']) as $label => $liste): ?>
-                                            <li>
+                                <?php
+                                    // Pages du menu regroupées par sous-menu (les groupes vides sont ignorés)
+                                    $groupes = !empty($m['sous_menus']) ? group_by_sous_menu($pages_menu, $m['sous_menus']) : [];
+                                    // Mega-menu en colonnes dès qu'il y a plusieurs groupes remplis ou beaucoup de pages
+                                    $mega = count($groupes) > 1 || count($pages_menu) > 8;
+                                ?>
+                                <ul class="dropdown-menu<?= $mega ? ' dropdown-menu-mega' : '' ?>">
+                                    <?php if (!empty($groupes)): ?>
+                                        <?php foreach ($groupes as $label => $liste): ?>
+                                            <li class="dropdown-group">
                                                 <h6 class="dropdown-header"><?= e($label) ?></h6>
+                                                <ul class="list-unstyled mb-0">
+                                                    <?php foreach ($liste as $p): ?>
+                                                        <li><a class="dropdown-item" href="/<?= e($p['slug']) ?>"><?= e($p['titre']) ?></a></li>
+                                                    <?php endforeach; ?>
+                                                </ul>
                                             </li>
-                                            <?php foreach ($liste as $p): ?>
-                                                <li><a class="dropdown-item" href="/<?= e($p['slug']) ?>"><?= e($p['titre']) ?></a></li>
-                                            <?php endforeach; ?>
                                         <?php endforeach; ?>
                                     <?php else: ?>
                                         <?php foreach ($pages_menu as $p): ?>
