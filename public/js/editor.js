@@ -76,7 +76,7 @@ async function UploadMedia(file) {
             if (data.success) {
                 return data.url; // Retourne l'URL du média uploadé
             } else {
-                show_message('Échec de l\'upload du média.', 'danger');
+                show_message(data.message || 'Échec de l\'upload du média.', 'danger');
             }
         })
 };

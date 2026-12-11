@@ -87,7 +87,7 @@ $flash = get_flash();
     <script src="/js/media.js?v=0.5"></script>
     <script src="/js/dashboard.js?v=0.2"></script>
     <script src="/js/drag-ordre.js?v=0.2"></script>
-    <script src="/js/editor.js?v=0.7"></script>
+    <script src="/js/editor.js?v=0.8"></script>
 <?php endif; ?>
 
     
