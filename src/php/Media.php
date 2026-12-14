@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../data/config/database.php';
+require_once __DIR__ . '/Logger.php';
 
 class Media
 {
@@ -19,7 +20,7 @@ class Media
 
             return $stmt->fetch(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
 
             return [];
         }
@@ -38,8 +39,7 @@ class Media
 
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-
-            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
 
             return [];
         }
@@ -59,7 +59,7 @@ class Media
 
         } catch (PDOException $e) {
 
-            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
 
             return [];
         }
@@ -87,7 +87,7 @@ class Media
 
             return true;
         } catch (PDOException $e) {
-            error_log("Erreur lors de la suppression : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur lors de la suppression');
             return false;
         }
     }

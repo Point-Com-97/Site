@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../../data/config/database.php';
-
+require_once __DIR__ . '/Logger.php';
 class Bloc
 {
     private PDO $pdo;
@@ -21,7 +21,7 @@ class Bloc
 
         } catch (PDOException $e) {
 
-            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
 
             return false;
         }
@@ -49,7 +49,7 @@ class Bloc
 
         } catch (PDOException $e) {
 
-            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
 
             return false;
         }
@@ -72,7 +72,7 @@ class Bloc
             $stmt->execute([$id]);
             return true;
         } catch (PDOException $e) {
-            error_log("Erreur lors de la suppression : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur lors de la suppression');
             return false;
         }
     }
@@ -85,7 +85,7 @@ class Bloc
         $stmt->execute([$data, $id]);
         return true;
     } catch (PDOException $e) {
-        error_log("Erreur lors de la mise a jour : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+        Logger::exception($e, 'Erreur lors de la mise à jour');
         return false;
     }
 }
@@ -97,7 +97,7 @@ class Bloc
             $stmt->execute([$nouvelOrdre, $id]);
             return true;
         } catch (PDOException $e) {
-            error_log("Erreur lors de la mise a jour : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur lors de la mise à jour du ordre');
             return false;
         }
     }

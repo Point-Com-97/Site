@@ -17,6 +17,7 @@ class Logger
         return self::$logFile;
     }
 
+    // Message d'erreur exception PHP
     public static function log(string $message, string $level = 'ERROR'): void
     {
         $logFile = self::getLogFile();
@@ -29,6 +30,7 @@ class Logger
         @error_log($line, 3, $logFile);
     }
 
+    // Message d'erreur try/catch
     public static function exception(Throwable $e, string $context = ''): void
     {
         $message = $context !== '' ? "{$context}: " : '';

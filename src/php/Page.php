@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../data/config/database.php';
 require_once __DIR__ . '/../config/menus.php';
+require_once __DIR__ . '/Logger.php';
 
 class Page
 {
@@ -25,7 +26,7 @@ class Page
                 return $data;
             }
         } catch (PDOException $e) {
-            error_log("Erreur de requête SQL : " . $e->getMessage() . "\n", 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
 
             return null;
         }
@@ -40,7 +41,8 @@ class Page
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
 
-            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+
+            Logger::exception($e, 'Erreur lors de la récupération des pages');
 
             return [];
         }
@@ -125,7 +127,7 @@ class Page
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
-            error_log("Erreur lors de la creation " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur lors de la création de la page');
             return false;
         }
     }
@@ -167,7 +169,7 @@ class Page
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
-            error_log("Erreur lors de la mise a jour : " . $e->getMessage() . "\n", 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur lors de la mise à jour de la page');
             return false;
         }
     }
@@ -179,7 +181,7 @@ class Page
             $stmt->execute([$titre, $meta_description, $id]);
             return true;
         } catch (PDOException $e) {
-            error_log("Erreur lors de la mise a jour : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur lors de la mise à jour des informations de la page');
             return false;
         }
     }
@@ -191,7 +193,7 @@ class Page
             $stmt->execute([$nouvelOrdre, $id]);
             return true;
         } catch (PDOException $e) {
-            error_log("Erreur lors de la mise a jour : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur lors de la mise à jour de l\'ordre de la page');
             return false;
         }
     }
@@ -221,7 +223,7 @@ class Page
                 return false;
             }
         } catch (PDOException $e) {
-            error_log("Erreur lors de la suppression : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur lors de la suppression de la page');
             return false;
         }
     }
@@ -232,7 +234,7 @@ class Page
             $stmt = $this->pdo->query("SELECT * FROM pages ORDER BY menu_slug, ordre");
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
             return [];
         }
     }
@@ -243,7 +245,7 @@ class Page
             $stmt = $this->pdo->query("SELECT * FROM pages WHERE visible = 1 ORDER BY menu_slug, ordre");
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
             return [];
         }
     }
@@ -254,7 +256,7 @@ class Page
             $stmt = $this->pdo->query("SELECT * FROM pages WHERE visible = 1 AND systeme = 0 ORDER BY id DESC LIMIT 5");
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
             return [];
         }
     }
@@ -266,7 +268,7 @@ class Page
             $stmt = $this->pdo->query("SELECT * FROM pages WHERE visible = 1 AND menu_slug = 'recrutement' ORDER BY id DESC LIMIT 5");
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            error_log("Erreur de requête SQL : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
             return [];
         }
     }
@@ -280,7 +282,7 @@ class Page
             $stmt->execute([$id]);
             return $stmt->rowCount() > 0;
         } catch (PDOException $e) {
-            error_log("Erreur lors de la mise a jour : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur lors de la mise à jour de la visibilité de la page');
             return false;
         }
     }
@@ -295,8 +297,7 @@ class Page
 
             return $data ?: null;
         } catch (PDOException $e) {
-            error_log("Erreur de requête SQL : " . $e->getMessage() . "\n", 3, __DIR__ . "/../../var/tmp/erreur.log");
-
+            Logger::exception($e, 'Erreur de requête SQL');
             return null;
         }
     }
@@ -308,7 +309,7 @@ class Page
             $stmt->execute(['%' . $terme . '%']);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            error_log("Erreur de recherche : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de recherche');
             return [];
         }
     }

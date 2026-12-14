@@ -114,7 +114,7 @@ try {
 
     require __DIR__ . '/templates/footer.php';
 } catch (Throwable $e) {
-    error_log("Erreur : " . $e->getMessage() . "\n", 3, __DIR__ . "/../var/tmp/erreur.log");
+    Logger::exception($e, 'Erreur fatale');
     http_response_code(500);
     echo "<h1>Le site est temporairement indisponible, merci de réessayer plus tard.</h1>";
 }

@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../data/config/database.php';
 require_once __DIR__ . '/../config/menus.php';
+require_once __DIR__ . '/Logger.php';
 
 class Visite
 {
@@ -24,7 +25,8 @@ class Visite
             return true;
         } catch (PDOException $e) {
 
-            error_log("Erreur de requête SQL : " . $e->getMessage() . "\n", 3, __DIR__ . "/../../var/tmp/erreur.log");
+        
+             Logger::exception($e, 'Erreur de requête SQL');
 
             return false;
         }
@@ -40,7 +42,8 @@ class Visite
             return (int) $result['user_count'];
         } catch (PDOException $e) {
 
-            error_log("Erreur de requête SQL : " . $e->getMessage() . "\n", 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
+
 
             return null;
         }
@@ -55,7 +58,7 @@ class Visite
             return true;
         } catch (PDOException $e) {
 
-            error_log("Erreur de requête SQL : " . $e->getMessage() . "\n", 3, __DIR__ . "/../../var/tmp/erreur.log");
+            Logger::exception($e, 'Erreur de requête SQL');
 
             return false;
         }

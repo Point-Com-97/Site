@@ -15,6 +15,7 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/../src/php/Csrf.php';
 require_once __DIR__ . '/../src/php/Flash.php';
 require_once __DIR__ . '/../src/php/helpers.php';
+require_once __DIR__ . '/../src/php/Logger.php';
 require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../data/config/mail.php';
 
@@ -85,7 +86,7 @@ try {
     $mail->Port = MAIL_PORT;
     $mail->CharSet = 'UTF-8';
 
-    $mail->setFrom(MAIL_USER, 'Site Point Com');
+    $mail->setFrom(MAIL_USER, 'Formulaire de contact - Point Com');
     $mail->addAddress('contact@cfa-pcom.fr');
     $mail->addReplyTo($email, $nom);
     $mail->Subject = 'Contact site : ' . mb_substr($nom, 0, 100);
@@ -98,6 +99,6 @@ try {
 
     retour('Merci, votre message a bien été envoyé.', 'success');
 } catch (Throwable $e) {
-    error_log("Erreur mail : " . $e->getMessage() . "\n", 3, __DIR__ . "/../var/tmp/erreur.log");
+    Logger::exception($e, 'Erreur lors de l\'envoi du mail');
     retour("Le message n'a pas pu être envoyé. Écrivez-nous à contact@cfa-pcom.fr.", 'danger');
 }

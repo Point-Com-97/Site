@@ -10,6 +10,7 @@ try {
     require_once __DIR__ . '/../../../src/php/Csrf.php';
     require_once __DIR__ . '/../../../src/php/helpers.php';
     require_once __DIR__ . '/../../../src/config/menus.php';
+    require_once __DIR__ . '/../../../src/php/Logger.php';
 
     $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 
@@ -206,7 +207,7 @@ HTML;
     require_once __DIR__ . '/../../templates/footer.php';
 } catch (PDOException $e) {
 
-    error_log("Erreur de connexion PDO : " . $e->getMessage(), 3, __DIR__ . "/../../../var/tmp/erreur.log"); // Message d'erreur pour le développeur
+    Logger::exception($e, 'Erreur de connexion PDO');
 
     die(" Une erreur est survenue, veuillez réessayer plus tard."); // Message d'erreur pour l'admin
 }

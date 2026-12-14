@@ -13,6 +13,7 @@ require_once __DIR__ . '/../../../src/php/Flash.php';
 require_once __DIR__ . '/../../../src/php/Csrf.php';
 require_once __DIR__ . '/../../../src/php/UploadSecurise.php';
 require_once __DIR__ . '/../../../src/php/helpers.php';
+require_once __DIR__ . '/../../../src/php/Logger.php';
 
 // Vérification CSRF (POST uniquement, pas de GET)
 if (!verifier_csrf_token($_POST['csrf_token'] ?? null)) {
@@ -51,7 +52,7 @@ $targetDir = __DIR__ . '/../../uploads';
 
 // Vérifier que le dossier existe et est accessible en écriture
 if (!is_dir($targetDir) || !is_writable($targetDir)) {
-    error_log("Dossier uploads non accessible en écriture : {$targetDir}\n", 3, __DIR__ . "/../../../var/tmp/erreur.log");
+    Logger::log("Dossier uploads non accessible en écriture : {$targetDir}", 'ERROR');
     set_flash('Une erreur est survenue, veuillez réessayer plus tard.', 'danger');
     header('Location: /admin/media/media-index.php');
     exit;
@@ -64,7 +65,7 @@ $urlFile = "/uploads/{$newName}";
 
 // Déplacer le fichier uploadé
 if (!move_uploaded_file($_FILES['media']['tmp_name'], $targetFile)) {
-    error_log("Échec du déplacement du fichier uploadé vers {$targetFile}\n", 3, __DIR__ . "/../../../var/tmp/erreur.log");
+    Logger::log("Échec du déplacement du fichier uploadé vers {$targetFile}", 'ERROR');
     set_flash('Une erreur est survenue lors de l\'enregistrement.', 'danger');
     header('Location: /admin/media/media-index.php');
     exit;
@@ -83,7 +84,7 @@ try {
 } catch (PDOException $e) {
     // En cas d'erreur BDD, supprimer le fichier uploadé
     @unlink($targetFile);
-    error_log("Erreur BDD lors de l'upload : " . $e->getMessage() . "\n", 3, __DIR__ . "/../../../var/tmp/erreur.log");
+    Logger::log("Erreur BDD lors de l'upload : " . $e->getMessage(), 'ERROR');
     set_flash('Une erreur est survenue, veuillez réessayer plus tard.', 'danger');
 }
 

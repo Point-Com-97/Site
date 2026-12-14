@@ -7,6 +7,7 @@ require_once __DIR__ . '/../../src/php/Csrf.php';
 require_once __DIR__ . '/../templates/admin/header.php';
 require_once __DIR__ . '/../../src/config/menus.php';
 require_once __DIR__ . '/../templates/admin/item/menu.php';
+require_once __DIR__ . '/../../src/php/Logger.php';
 
 try {
 
@@ -117,7 +118,7 @@ try {
     require_once __DIR__ . '/../templates/footer.php';
 } catch (PDOException $e) {
 
-    error_log("Erreur de connexion PDO : " . $e->getMessage(), 3, __DIR__ . "/../../var/tmp/erreur.log"); // Message d'erreur pour le développeur
+    Logger::exception($e, 'Erreur de connexion PDO'); // Message d'erreur pour le développeur
 
     die(" Une erreur est survenue, veuillez réessayer plus tard."); // Message d'erreur pour les visiteurs
 }
