@@ -50,7 +50,7 @@ function menu_href(array $m): string
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/webp" href="/assets/image/ico.webp">
-    <link rel="stylesheet" href="/assets/css/main.css?v=2.33">
+    <link rel="stylesheet" href="/assets/css/main.css?v=2.37">
     <link rel="stylesheet" href="/assets/vendor/quill/quill.snow.css">
 
     <title><?= $titre_page ?> - Point Com</title>
@@ -66,7 +66,7 @@ function menu_href(array $m): string
 </head>
 
 <body>
-    <nav class="navbar sticky-top navbar-expand-lg bg-primary navbar-animate" id="navbar">
+    <nav class="navbar sticky-top navbar-expand-xl bg-primary navbar-animate" id="navbar">
         <div class="container-fluid">
             <a class="navbar-brand" href="/"><img src="/assets/image/logo.webp" alt="Point Com - accueil" class="logo"></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
@@ -75,7 +75,7 @@ function menu_href(array $m): string
             </button>
 
             <div class="collapse navbar-collapse" id="navMain">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <ul class="navbar-nav flex-grow-1 justify-content-xl-between mb-2 mb-lg-0">
                     <?php foreach (list_menus() as $cle => $m):
                         $externe = isset($m['url']);
                         $href = menu_href($m);
@@ -156,4 +156,6 @@ function menu_href(array $m): string
             </div>
         </div>
     </nav>
+    <!-- Conteneur des toasts : nécessaire sur toutes les pages (messages flash du formulaire de contact) -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toast-container"></div>
     <main class="container-fluid p-0">

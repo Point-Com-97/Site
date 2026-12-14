@@ -1,5 +1,14 @@
 function show_message(message, type = 'danger') {
-    const container = document.getElementById('toast-container');
+    let container = document.getElementById('toast-container');
+
+    // Garde-fou : si le conteneur manque (template oublié, page spéciale),
+    // on le crée à la volée au lieu de faire planter l'appelant.
+    if (!container) {
+        container = document.createElement('div');
+        container.className = 'toast-container position-fixed top-0 end-0 p-3';
+        container.id = 'toast-container';
+        document.body.appendChild(container);
+    }
 
     const toast = document.createElement('div');
     toast.classList.add('toast', 'align-items-center', `bg-${type}`, 'border-0');

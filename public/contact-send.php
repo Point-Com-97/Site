@@ -85,7 +85,7 @@ try {
     $mail->Port = MAIL_PORT;
     $mail->CharSet = 'UTF-8';
 
-    $mail->setFrom('contact@cfa-pcom.fr', 'Site Point Com');
+    $mail->setFrom(MAIL_USER, 'Site Point Com');
     $mail->addAddress('contact@cfa-pcom.fr');
     $mail->addReplyTo($email, $nom);
     $mail->Subject = 'Contact site : ' . mb_substr($nom, 0, 100);

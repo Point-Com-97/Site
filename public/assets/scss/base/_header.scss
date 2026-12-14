@@ -254,7 +254,7 @@ $border-radius-sm: 0.25rem;
     background: $white;
     box-shadow: 0 0.5rem 1rem rgba($black, 0.15);
     
-    @media (min-width: 992px) {
+    @media (min-width: 1200px) {
       margin-top: $spacer-sm;
       border-top-left-radius: $border-radius;
       border-top-right-radius: $border-radius;
@@ -404,7 +404,7 @@ $border-radius-sm: 0.25rem;
     box-shadow: 0 0.5rem 1.5rem rgba($black, 0.2);
     margin-top: $spacer-sm;
     
-    @media (min-width: 992px) {
+    @media (min-width: 1200px) {
       border-top-right-radius: $border-radius;
     }
   }
@@ -474,8 +474,8 @@ $border-radius-sm: 0.25rem;
   }
 }
 
-// 9. NAVBAR - EFFETS MOBILE
-@media (max-width: 991.98px) {
+// 9. NAVBAR - EFFETS MOBILE (suit le point de rupture navbar-expand-xl)
+@media (max-width: 1199.98px) {
   .navbar-nav {
     margin-left: 0;
     margin-right: 0;

@@ -14006,7 +14006,7 @@ svg {
   background: #ffffff;
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
 }
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .nav-item.dropdown .dropdown-menu {
     margin-top: 0.5rem;
     border-top-left-radius: 0.375rem;
@@ -14138,7 +14138,7 @@ svg {
   box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
   margin-top: 0.5rem;
 }
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .search-dropdown .search-dropdown-menu {
     border-top-right-radius: 0.375rem;
   }
@@ -14200,7 +14200,7 @@ svg {
   color: #299ECD;
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   .navbar-nav {
     margin-left: 0;
     margin-right: 0;
@@ -14465,7 +14465,7 @@ svg {
 .dropdown-menu {
   will-change: transform, opacity;
 }
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .dropdown-menu {
     will-change: transform, opacity;
   }
@@ -14496,7 +14496,7 @@ svg {
   transform: translateY(0);
   pointer-events: auto;
 }
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   .nav-hover .dropdown-menu {
     display: none;
     opacity: 1;
@@ -14509,7 +14509,7 @@ svg {
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .nav-hover .dropdown-menu {
     display: block;
     opacity: 0;
@@ -14528,7 +14528,7 @@ svg {
 .dropdown-menu {
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
 }
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .dropdown-menu {
     box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
   }
@@ -14555,7 +14555,7 @@ svg {
     transform: scale(1.05);
   }
 }
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   .nav-icon-only .nav-link {
     padding: 1rem;
     justify-content: center;
@@ -14662,7 +14662,7 @@ svg {
     transform: none !important;
   }
 }
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .nav-hover .dropdown-menu {
     margin-top: 0;
     display: block;
@@ -14690,7 +14690,7 @@ svg {
     transition: opacity 0.2s ease, visibility 0.2s ease;
   }
 }
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .dropdown-menu.dropdown-menu-mega {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -14705,6 +14705,15 @@ svg {
   white-space: normal;
 }
 
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .nav-link {
+    padding: 0.5rem 0.3rem;
+    font-size: 0.85rem;
+  }
+  .nav-link i.bi {
+    display: none;
+  }
+}
 .bloc {
   text-align: justify;
   margin: 5px;

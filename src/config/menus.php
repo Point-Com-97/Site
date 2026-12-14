@@ -103,10 +103,11 @@ function list_menus(): array
             'empty_cta_url' => null
         ],
         'contact' => ['editable' => false, 'label' => 'CONTACT', 'icone' => 'bi-envelope', 'page' => 'contact', 'dropdown' => false],
-        'portail' => ['label' => "PORTAIL D'INSCRIPTION", 'icone' => 'bi-box-arrow-in-right', 'url' => 'https://point-com-97.github.io/Portail/', 'dropdown' => false],
+        'portail' => ['label' => "PORTAIL D'INSCRIPTION", 'icone' => 'bi bi-clipboard2-check', 'url' => 'https://point-com-97.github.io/Portail/', 'dropdown' => false],
     ];
     return $menus;
 }
+
 
 function list_pages_footer(): array
 {

@@ -53,7 +53,7 @@ $border-radius: 0.375rem;
 .dropdown-menu {
   will-change: transform, opacity;
   
-  @media (min-width: 992px) {
+  @media (min-width: 1200px) {
     will-change: transform, opacity;
   }
 }
@@ -92,7 +92,7 @@ $border-radius: 0.375rem;
     pointer-events: auto;
   }
   
-  @media (max-width: 991.98px) {
+  @media (max-width: 1199.98px) {
     .dropdown-menu {
       display: none;
       opacity: 1;
@@ -108,7 +108,7 @@ $border-radius: 0.375rem;
 }
 
 // Animation au survol sur desktop
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .nav-hover .dropdown-menu {
     display: block;
     opacity: 0;
@@ -133,7 +133,7 @@ $border-radius: 0.375rem;
 .dropdown-menu {
   box-shadow: 0 0.5rem 1rem rgba($black, 0.15);
   
-  @media (min-width: 992px) {
+  @media (min-width: 1200px) {
     box-shadow: 0 1rem 3rem rgba($black, 0.175);
   }
 }
@@ -169,7 +169,7 @@ $border-radius: 0.375rem;
 // 6. MENU ICÔNES UNIQUEMENT (Mobile)
 // --------------------------------------------
 
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   .nav-icon-only {
     .nav-link {
       padding: $spacer;
@@ -263,7 +263,7 @@ $border-radius: 0.375rem;
 // 2. margin-top: 0 pour coller le dropdown au menu
 // 3. Pont invisible (::before) pour maintenir le hover en toutes circonstances
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .nav-hover {
     .dropdown-menu {
       // Supprime le gap créé par Bootstrap
@@ -304,13 +304,13 @@ $border-radius: 0.375rem;
 // --------------------------------------------
 // 9. MEGA-MENU : COLONNES DYNAMIQUES PAR SOUS-MENU
 // Une colonne par groupe rempli (grille auto-fit), empilement en une
-// colonne sous 992px (le menu mobile existant reste inchangé).
+// colonne sous 1200px (le menu mobile existant reste inchangé).
 // Sélecteur à deux classes : même spécificité que .nav-hover .dropdown-menu,
 // placé après lui dans le fichier pour que display:grid gagne le duel.
 // --------------------------------------------
 
 .dropdown-menu.dropdown-menu-mega {
-  @media (min-width: 992px) {
+  @media (min-width: 1200px) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: $spacer $spacer-lg;
@@ -324,5 +324,24 @@ $border-radius: 0.375rem;
   .dropdown-item,
   .dropdown-header {
     white-space: normal;
+  }
+}
+
+// --------------------------------------------
+// 10. AJUSTEMENT 1200-1400px : la barre est encore serrée
+// juste au-dessus du nouveau point de rupture, on compacte
+// légèrement padding et taille de police pour tout tenir.
+// --------------------------------------------
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .nav-link {
+    padding: 0.5rem 0.3rem;
+    font-size: 0.85rem;
+
+    // Les icônes des entrées sont masquées dans cette zone :
+    // c'est ~170px gagnés, elles réapparaissent au-delà de 1400px.
+    i.bi {
+      display: none;
+    }
   }
 }

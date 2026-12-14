@@ -19,7 +19,7 @@ $csrf_logout = generer_csrf_token();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/main.css?v=2.33">
+    <link rel="stylesheet" href="/assets/css/main.css?v=2.37">
     <link rel="stylesheet" href="/assets/vendor/quill/quill.snow.css">
      <title>Admin - Point Com</title>
 </head>
@@ -35,7 +35,7 @@ $csrf_logout = generer_csrf_token();
                 <a class="navbar-brand" href="/admin/dashboard.php">
                     <img src="/assets/image/logo.webp" alt="Logo" class="logo">
                 </a>
-                <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+                <ul class="navbar-nav flex-grow-1 justify-content-xl-between my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
                     <li class="nav-item">
                         <a class="nav-link" id="nav-item" aria-current="page" href="/" target="_blank" rel="noopener noreferrer">Voir Site</a>
                     </li>

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Formulaire de contact avec protections anti-spam.
  */
@@ -45,10 +46,8 @@ $_SESSION['contact_time'] = time();
                     </div>
                 </div>
                 <div class="col-12">
-                    <div class="form-floating">
-                        <textarea class="form-control" id="c-msg" name="message" rows="5" maxlength="3000" placeholder="Votre message" style="height: 150px" required></textarea>
-                        <label for="c-msg"><i class="bi bi-chat-left-text-fill me-1"></i> Message</label>
-                    </div>
+                    <label for="c-msg" class="form-label"><i class="bi bi-chat-left-text-fill me-1 text-secondary"></i> Message</label>
+                    <textarea class="form-control" id="c-msg" name="message" rows="6" maxlength="3000" placeholder="Votre message" required></textarea>
                 </div>
             </div>
 
