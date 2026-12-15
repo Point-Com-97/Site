@@ -37,6 +37,8 @@ function render_media(array $media)
                 <div class="card-body">
                     <h5 class="text-truncate" title="{$titre}">{$titre}</h5>
                     <p class="card-text">Date de création : {$date}</p>
+                    <a href="{$url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Afficher</a>
+                    <a href="{$url}" download class="btn btn-secondary">Télécharger</a>
                 </div>
                 <div class="btn-group">
                     <button onclick="remove_media({$mediaId}, '{$csrf}')" class="btn btn-danger"><i class="bi bi-trash3-fill"></i></button>
