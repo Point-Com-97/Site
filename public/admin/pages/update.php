@@ -68,7 +68,7 @@ switch ($type) {
         $all_labels = [];
         $all_data = [];
         $count = 1;
-        $chart_type = $POST['chart_type'] ?? '';
+        $chart_type = $_POST['chart_type'] ?? '';
         if (!in_array($chart_type, ['bar', 'doughnut', 'pie', 'line'], true)) {
             echo json_encode(['success' => false, 'message' => 'Type de graphique indisponible']);
             exit;
