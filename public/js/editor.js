@@ -178,6 +178,7 @@ function prefill_bloc(bouton) {
         case 'stats':
             document.querySelector('[name="dataset_label"]').value = donnees.data.datasets[0].label;
             donnees.data.labels.forEach(function (label, index) {
+                document.querySelector(["name=chart_type"]).value = donnees.type;
                 document.querySelector(`[name="labels_${index + 1}"]`).value = label;
                 document.querySelector(`[name="data_${index + 1}"]`).value = donnees.data.datasets[0].data[index];
             });

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Création d'un bloc de contenu (texte, image, vidéo, stats, tableau).
  * Le contenu texte est sanitisé à la réception.
@@ -75,6 +76,11 @@ switch ($type) {
         $all_labels = [];
         $all_data = [];
         $count = 1;
+        $chart_type = $POST['chart_type'] ?? '';
+        if (!in_array($chart_type, ['bar', 'doughnut', 'pie', 'line'], true)) {
+            echo json_encode(['success' => false, 'message' => 'Type de graphique indisponible']);
+            exit;
+        }
         while (!empty($_POST["labels_{$count}"])) {
             $all_labels[] = htmlspecialchars($_POST["labels_{$count}"], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
             $all_data[] = (float) ($_POST["data_{$count}"] ?? 0);

@@ -232,39 +232,45 @@ if (document.readyState === 'loading') {
 // 6. GRAPHIQUES - Chargement dynamique (déjà existant)
 // ============================================
 
+// Chart.js n'est injecté qu'une seule fois, même si initCharts est rappelé
+let chartScriptCharge = false;
+
+// Créer le graphique d'un canvas, avec garde anti-double initialisation
+function creerChart(c) {
+  try {
+    // Ne pas réutiliser un canvas qui a déjà un graphique
+    if (Chart.getChart(c)) return;
+    const config = JSON.parse(c.dataset.chart);
+    new Chart(c, config);
+  } catch (e) {
+    console.error('Erreur lors du chargement du graphique:', e);
+  }
+}
+
 function initCharts() {
   const charts = document.querySelectorAll('.js-chart');
   if (!charts.length) return;
 
   // Vérifier si Chart.js est déjà chargé
   if (typeof Chart !== 'undefined') {
-    charts.forEach(c => {
-      try {
-        const config = JSON.parse(c.dataset.chart);
-        new Chart(c, config);
-      } catch (e) {
-        console.error('Erreur lors du chargement du graphique:', e);
-      }
-    });
+    charts.forEach(creerChart);
     return;
   }
 
-  // Charger Chart.js dynamiquement
+  // Chart.js absent : injecter le script une seule fois
+  if (chartScriptCharge) return;
+  chartScriptCharge = true;
+
   const script = document.createElement('script');
   script.src = '/assets/vendor/chart.js/dist/chart.umd.min.js';
   script.async = true;
   script.onload = () => {
-    charts.forEach(c => {
-      try {
-        const config = JSON.parse(c.dataset.chart);
-        new Chart(c, config);
-      } catch (e) {
-        console.error('Erreur lors du chargement du graphique:', e);
-      }
-    });
+    charts.forEach(creerChart);
   };
   script.onerror = () => {
     console.error('Échec du chargement de Chart.js');
+    // Permettre une nouvelle tentative au prochain appel
+    chartScriptCharge = false;
   };
   document.head.appendChild(script);
 }

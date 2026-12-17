@@ -80,7 +80,7 @@ $flash = get_flash();
 
 <script src="/js/bootstrap.bundle.js"></script>
 <script src="/js/search.js"></script>
-<script src="/js/public.js" defer></script>
+<script src="/js/public.js?v=0.3" defer></script>
 <script src="/js/toast.js?v=0.5"></script>
 <?php if (!empty($_SESSION['admin_id'])) : ?>
     <script src="/assets/vendor/quill/quill.js"></script>
