@@ -1,6 +1,9 @@
 <?php
 // Template spécifique : Bilan de compétences
-// Ajoute des textes et une mise en page améliorée
+// Adapté le 17/12/2026 avec le contenu de la page de l'ancien site
+// (définition Code du travail, 3 phases légales R6322-35, formules et tarifs,
+// publics sans prérequis, suivi/certificat de réalisation, contact Mme CARLOTTI).
+// Seules des classes déjà compilées sont utilisées : pas de recompile SCSS ni bump CSS.
 ?>
 <section class="page-titre text-white py-5">
     <div class="container">
@@ -26,9 +29,13 @@
         <div class="row g-5 align-items-center">
             <div class="col-12 col-lg-6 reveal">
                 <div class="bilan-content">
-                    <h2 class="h3 mb-4">Faites le point sur votre carrière</h2>
-                    <p class="lead">Le bilan de compétences est un dispositif qui vous permet d'analyser vos compétences professionnelles et personnelles, vos aptitudes et vos motivations, afin de définir un projet professionnel ou de formation qui vous ressemble.</p>
-                    <p>Encadré par un consultant spécialisé, il se déroule en plusieurs entretiens sur une durée de 24 heures, réparties sur 2 à 3 mois. Il est finançable par le CPF (Compte Personnel de Formation).</p>
+                    <h2 class="h3 mb-4">Une démarche volontaire et individuelle</h2>
+                    <p class="lead">Le bilan de compétences est un processus formel d'évaluation de vos connaissances, de vos compétences, de vos intérêts et de vos motivations. Réalisé chez Point Com, centre agréé, il vous donne une image claire de vos forces et de vos faiblesses pour prendre des décisions éclairées sur votre avenir professionnel.</p>
+                    <blockquote class="blockquote">
+                        <p class="mb-2 small">« Les bilans de compétences ont pour objet de permettre à des travailleurs d'analyser leurs compétences professionnelles et personnelles ainsi que leurs aptitudes et leurs motivations afin de définir un projet professionnel et, le cas échéant, un projet de formation. »</p>
+                        <p class="mb-2 small">« La durée du bilan de compétences ne peut excéder vingt-quatre heures par bilan. »</p>
+                        <footer class="blockquote-footer">Articles L6313-4 et R6313-4 et suivants du code du travail</footer>
+                    </blockquote>
                 </div>
             </div>
             <div class="col-12 col-lg-6 reveal">
@@ -36,22 +43,22 @@
                     <div class="bilan-avantage">
                         <div class="bilan-avantage-icon"><i class="bi bi-clipboard-check-fill"></i></div>
                         <div>
-                            <h3 class="h5">Identifier vos compétences</h3>
-                            <p class="text-muted mb-0">Faites le point sur vos acquis professionnels et personnels.</p>
+                            <h3 class="h5">Cerner votre profil</h3>
+                            <p class="text-muted mb-0">Analysez vos compétences professionnelles et personnelles.</p>
                         </div>
                     </div>
                     <div class="bilan-avantage">
                         <div class="bilan-avantage-icon"><i class="bi bi-compass-fill"></i></div>
                         <div>
-                            <h3 class="h5">Définir votre projet</h3>
-                            <p class="text-muted mb-0">Construisez un projet professionnel réaliste et motivant.</p>
+                            <h3 class="h5">Évaluer votre potentiel</h3>
+                            <p class="text-muted mb-0">Identifiez vos aptitudes, vos valeurs et vos motivations.</p>
                         </div>
                     </div>
                     <div class="bilan-avantage">
                         <div class="bilan-avantage-icon"><i class="bi bi-graph-up-arrow"></i></div>
                         <div>
-                            <h3 class="h5">Évoluer sereinement</h3>
-                            <p class="text-muted mb-0">Préparez une reconversion ou une évolution en toute confiance.</p>
+                            <h3 class="h5">Construire votre projet professionnel</h3>
+                            <p class="text-muted mb-0">Définissez un projet réaliste et motivant, avec un plan d'action.</p>
                         </div>
                     </div>
                     <div class="bilan-avantage">
@@ -67,44 +74,65 @@
     </div>
 </section>
 
+<!-- Objectifs -->
+<section class="bilan-section py-5">
+    <div class="container">
+        <h2 class="h3 text-center mb-5 reveal">À l'issue du bilan, vous serez en mesure de :</h2>
+        <div class="row g-3 justify-content-center reveal">
+            <div class="col-12 col-lg-10">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Faire le point sur votre expérience et vos compétences, connaître vos atouts et vos axes d'amélioration</li>
+                    <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Analyser vos aptitudes et vos motivations</li>
+                    <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Définir un projet ou des pistes professionnelles et/ou de formation</li>
+                    <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Vous positionner dans votre environnement professionnel et sur le marché de l'emploi</li>
+                    <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Organiser vos priorités professionnelles</li>
+                    <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Déterminer vos compétences transférables et les opportunités de carrière à explorer</li>
+                    <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Identifier les compétences nécessaires pour atteindre vos objectifs et élaborer un plan d'action</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- Déroulement -->
 <section class="bilan-deroulement py-5 bg-light">
     <div class="container">
-        <h2 class="h3 text-center mb-5 reveal">Comment se déroule le bilan ?</h2>
+        <h2 class="h3 text-center mb-3 reveal">Comment se déroule le bilan ?</h2>
+        <p class="text-center text-muted mb-5 reveal">La démarche se compose de trois phases, conformément à la définition légale (article R6322-35 du code du travail). En amont de la première phase, un entretien préalable gratuit et sans engagement est réalisé.</p>
         <div class="row g-4">
             <div class="col-12 col-md-4 reveal">
                 <div class="deroulement-card text-center">
                     <div class="deroulement-icon"><i class="bi bi-chat-square-text-fill"></i></div>
                     <div class="deroulement-duree">Phase 1</div>
-                    <h3 class="h5">Entretien préliminaire</h3>
-                    <p class="text-muted">Analyse de votre situation, de vos attentes et définition de vos besoins.</p>
+                    <h3 class="h5">Phase préliminaire</h3>
+                    <p class="text-muted">Analyse de la demande et des besoins du bénéficiaire ; information sur les conditions de déroulement du bilan et sur les méthodes et techniques mises en oeuvre.</p>
                 </div>
             </div>
             <div class="col-12 col-md-4 reveal">
                 <div class="deroulement-card text-center">
                     <div class="deroulement-icon"><i class="bi bi-search-heart-fill"></i></div>
                     <div class="deroulement-duree">Phase 2</div>
-                    <h3 class="h5">Investigation</h3>
-                    <p class="text-muted">Exploration de vos compétences, tests, enquêtes métiers et rencontres professionnelles.</p>
+                    <h3 class="h5">Phase d'investigation</h3>
+                    <p class="text-muted">Analyse du parcours personnel et professionnel ; identification des centres d'intérêts professionnels, des valeurs, des traits de personnalité, des aptitudes et des motivations ; construction du projet et vérification de sa pertinence.</p>
                 </div>
             </div>
             <div class="col-12 col-md-4 reveal">
                 <div class="deroulement-card text-center">
                     <div class="deroulement-icon"><i class="bi bi-flag-fill"></i></div>
                     <div class="deroulement-duree">Phase 3</div>
-                    <h3 class="h5">Conclusion</h3>
-                    <p class="text-muted">Synthèse des résultats et construction de votre projet professionnel ou de formation.</p>
+                    <h3 class="h5">Phase de conclusions</h3>
+                    <p class="text-muted">Prise de connaissance des résultats détaillés ; recensement des facteurs susceptibles de favoriser ou non la réalisation du projet professionnel et, le cas échéant, du projet de formation ; remise d'un document de synthèse.</p>
                 </div>
             </div>
         </div>
-        <p class="text-center text-muted mt-4 reveal">Durée totale : 24 heures, réparties sur 2 à 3 mois</p>
     </div>
 </section>
 
 <!-- Publics concernés -->
 <section class="bilan-publics py-5">
     <div class="container">
-        <h2 class="h3 text-center mb-5 reveal">Le bilan de compétences est fait pour vous si...</h2>
+        <h2 class="h3 text-center mb-3 reveal">À qui s'adresse le bilan de compétences ?</h2>
+        <p class="text-center text-muted mb-5 reveal">Aucun prérequis : c'est une démarche volontaire, ouverte à tout public souhaitant s'engager dans une réflexion sur son avenir professionnel.</p>
         <div class="row g-4 justify-content-center">
             <div class="col-12 col-md-6 col-lg-4 reveal">
                 <div class="public-card">
@@ -116,8 +144,8 @@
             <div class="col-12 col-md-6 col-lg-4 reveal">
                 <div class="public-card">
                     <i class="bi bi-ladder"></i>
-                    <h3 class="h5">Vous visez une promotion</h3>
-                    <p class="text-muted mb-0">Vous souhaitez évoluer vers des responsabilités supérieures.</p>
+                    <h3 class="h5">Vous visez une évolution</h3>
+                    <p class="text-muted mb-0">Vous souhaitez évoluer vers de nouvelles responsabilités.</p>
                 </div>
             </div>
             <div class="col-12 col-md-6 col-lg-4 reveal">
@@ -131,12 +159,63 @@
     </div>
 </section>
 
+<!-- Durées et tarifs -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="h3 text-center mb-3 reveal">Durées et tarifs</h2>
+        <p class="text-center text-muted mb-5 reveal">Le bilan de compétences est une démarche globale qui ne peut pas être modularisée. Il est toutefois proposé en plusieurs formules, en fonction de vos besoins.</p>
+        <div class="row g-4">
+            <div class="col-12 col-md-4 reveal">
+                <div class="deroulement-card text-center h-100">
+                    <div class="deroulement-icon"><i class="bi bi-stopwatch-fill"></i></div>
+                    <div class="deroulement-duree">16 heures</div>
+                    <h3 class="h5">Bilan essentiel</h3>
+                    <p class="text-muted">10 h d'entretiens individuels et 6 h de travail personnel.</p>
+                    <p class="h4 mb-0">1 200 €</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4 reveal">
+                <div class="deroulement-card text-center h-100">
+                    <div class="deroulement-icon"><i class="bi bi-stopwatch-fill"></i></div>
+                    <div class="deroulement-duree">20 heures</div>
+                    <h3 class="h5">Bilan classique</h3>
+                    <p class="text-muted">13 h d'entretiens individuels et 7 h de travail personnel.</p>
+                    <p class="h4 mb-0">1 500 €</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4 reveal">
+                <div class="deroulement-card text-center h-100">
+                    <div class="deroulement-icon"><i class="bi bi-stopwatch-fill"></i></div>
+                    <div class="deroulement-duree">24 heures</div>
+                    <h3 class="h5">Bilan renforcé</h3>
+                    <p class="text-muted">16 h d'entretiens individuels et 8 h de travail personnel.</p>
+                    <p class="h4 mb-0">1 800 €</p>
+                </div>
+            </div>
+        </div>
+        <p class="text-center text-muted mt-4 reveal">Conformément au code du travail, la durée du bilan ne peut excéder 24 heures.</p>
+        <p class="text-center text-muted small reveal">À l'issue du bilan, une synthèse vous est remise. Une attestation de présence est signée au cours des séances et un certificat de réalisation est émis conformément au modèle du ministère du Travail (associations Transitions Pro, applicable depuis le 1er juin 2020).</p>
+    </div>
+
+    <div class="container">
+        <h2 class="h3 text-center mb-3 reveal">Documentation</h2>
+        <p class="text-center text-muted mb-5 reveal">Vous pouvez consulter les documents officiels relatifs au bilan de compétences.</p>
+        <ul>
+            <li class="reveal"><a href="/uploads/ddab038a59773b6c95ab979f4630a1aa.pdf" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-text-fill"></i>Programme détaillé</a></li>
+            <li class="reveal"><a href="/uploads/99f33ac1610511f6f8af4856a597067a.pdf" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-text-fill"></i>Brochure informative</a></li>
+            <li class="reveal"><a href="/uploads/b23484e80e3c655dd0c79b6e96737531.pdf" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-text-fill"></i>Guide d'éligibilité au CPF</a></li>
+            <li class="reveal"><a href="https://travail-emploi.gouv.fr/IMG/pdf/certificat_de_realisation.pdf" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-text-fill"></i>Certificat de réalisation</a></li>
+        </ul>
+    </div>
+</section>
+
 <!-- CTA -->
 <section class="bilan-cta py-5">
     <div class="container">
         <div class="bilan-cta-card text-center reveal">
             <h2 class="h3 text-white mb-3">Prêt à faire le bilan ?</h2>
-            <p class="text-white-50 mb-4">Prenez rendez-vous avec l'un de nos conseillers pour échanger sur votre projet et démarrer votre bilan de compétences.</p>
+            <p class="text-white-50 mb-2">Contactez notre référente pour échanger sur votre projet et planifier l'entretien préalable, gratuit et sans engagement.</p>
+            <p class="text-white mb-4">Mme Claude CARLOTTI : <a class="text-white" href="tel:0594281905"><i class="bi bi-telephone"></i> 0594 28 19 05</a> / <a class="text-white" href="tel:0694030421"> <i class="bi bi-telephone"></i> 0694 03 04 21</a></p>
             <a href="/contact" class="btn btn-light btn-lg"><i class="bi bi-calendar-check"></i> Prendre rendez-vous</a>
         </div>
     </div>
@@ -144,31 +223,6 @@
 
 <div class="container py-4">
     <?php render_blocs($all_blocs); ?>
-
-    <?php if (empty($all_blocs) && empty($pages_liees)): ?>
-        <!-- Message menu vide -->
-        <div class="row justify-content-center py-5">
-            <div class="col-12 col-md-10 col-lg-8">
-                <div class="empty-menu-message-container">
-                    <div class="empty-menu-message text-center reveal reveal--fade-up">
-                        <div class="empty-menu-icon mb-4">
-                            <div class="icon-wrapper">
-                                <i class="bi <?= e($empty_message_icon) ?>"></i>
-                            </div>
-       
-                        </div>
-                        <h2 class="empty-menu-title h3 mb-3"><?= e($empty_message_title) ?></h2>
-                        <p class="empty-menu-text mb-4"><?= e($empty_message_text) ?></p>
-                        <?php if ($empty_message_cta && $empty_message_cta_url): ?>
-                            <a href="<?= e($empty_message_cta_url) ?>" class="btn btn-primary btn-lg empty-menu-cta reveal reveal-delay-1">
-                                <i class="bi bi-arrow-right"></i> <?= e($empty_message_cta) ?>
-                            </a>
-                        <?php endif; ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    <?php endif; ?>
 
     <?php if (!empty($pages_liees)): ?>
         <h2 class="h4 mt-4 mb-3">En savoir plus</h2>

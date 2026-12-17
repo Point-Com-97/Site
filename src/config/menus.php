@@ -20,7 +20,7 @@ function list_menus(): array
         ],
         'nos-formations' => [
             'editable' => false,
-            'label' => 'NOS FORMATIONS',
+            'label' => 'FORMATIONS CONTINUES',
             'intro' => "Découvrez l’ensemble de notre offre de formations, conçue pour répondre à vos besoins et accompagner l’évolution de vos compétences.",
             'image' => '/assets/image/rubriques/formation.webp',
             'icone' => 'bi-book',
@@ -35,7 +35,7 @@ function list_menus(): array
         ],
         'alternance' => [
             'editable' => false,
-            'label' => 'ALTERNANCE',
+            'label' => 'FORMATION EN ALTERNANCE',
             'intro' => "Un diplôme, une expérience professionnelle et un premier pas dans l’emploi : l’alternance, c’est tout cela à la fois.",
             'image' => '/assets/image/rubriques/alternance.webp',
             'icone' => 'bi-people',
