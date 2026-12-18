@@ -20,7 +20,7 @@ function list_menus(): array
         ],
         'nos-formations' => [
             'editable' => false,
-            'label' => 'FORMATIONS CONTINUES',
+            'label' => 'FORMATIONS',
             'intro' => "Découvrez l’ensemble de notre offre de formations, conçue pour répondre à vos besoins et accompagner l’évolution de vos compétences.",
             'image' => '/assets/image/rubriques/formation.webp',
             'icone' => 'bi-book',

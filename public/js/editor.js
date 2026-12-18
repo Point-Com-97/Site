@@ -38,7 +38,7 @@ async function gererFichiersColles(range, files) {
     for (const file of files) {
         if (file.type.startsWith('image/')) {
             const url = await UploadMedia(file);
-            if(!url) {
+            if (!url) {
                 show_message(`Échec de l'upload de l'image ${file.name}`, 'danger');
                 continue;
             }
@@ -47,12 +47,12 @@ async function gererFichiersColles(range, files) {
             index++;
         } else if (file.type === 'application/pdf') {
             const url = await UploadMedia(file);
-            if(!url) {
+            if (!url) {
                 show_message(`Échec de l'upload du PDF ${file.name}`, 'danger');
                 continue;
             }
             const titre = file.name;
-            quill.insertText(index, titre, {'link': url}, 'user');
+            quill.insertText(index, titre, { 'link': url }, 'user');
             show_message(`Succès de l'upload du PDF ${file.name}`, 'success');
             index++;
         } else {
@@ -177,8 +177,8 @@ function prefill_bloc(bouton) {
             break;
         case 'stats':
             document.querySelector('[name="dataset_label"]').value = donnees.data.datasets[0].label;
+            document.querySelector('[name="chart_type"]').value = donnees.type;
             donnees.data.labels.forEach(function (label, index) {
-                document.querySelector(["name=chart_type"]).value = donnees.type;
                 document.querySelector(`[name="labels_${index + 1}"]`).value = label;
                 document.querySelector(`[name="data_${index + 1}"]`).value = donnees.data.datasets[0].data[index];
             });
